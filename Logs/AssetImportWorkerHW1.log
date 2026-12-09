@@ -1,0 +1,569 @@
+[Licensing::Module] Trying to connect to existing licensing client channel...
+Built from '6000.6/respin/6000.6.0f1-fa21a270ab12' branch; Version is '6000.6.0f1 (f7f8ed4d1e24) revision 16251117'; Using compiler version '194234433'; Build Type 'Release'
+OS: 'Windows 10  (10.0.19045) 64bit Core' Language: 'en' Physical Memory: 16160 MB
+BatchMode: 1, IsHumanControllingUs: 0, StartBugReporterOnCrash: 0, Is64bit: 1
+System  architecture: x64
+Process architecture: x64
+Date: 2026-12-09T03:17:56Z
+[Licensing::IpcConnector] Successfully connected to: "LicenseClient-Windows" at "2026-12-09T03:17:56.7573556Z"
+[Licensing::Client] Code 10 while verifying Licensing Client signature (process Id: 23900, path: "C:/Program Files/Unity Hub/UnityLicensingClient_V1/Unity.Licensing.Client.exe")
+[Licensing::Module] LicensingClient has failed validation; ignoring
+[Licensing::Client] Handshaking with LicensingClient:
+  Version:                 1.18.3+d7ffd15
+  Session Id:              8b70cb48ae3d4162a6c2053f5dfe0bb0
+  Correlation Id:          8028da8923480b8450c99718d34efb28
+  External correlation Id: 4446557945303966134
+  Machine Id:              6ksJAq2ku0EqEme/GTnYdYaFIXA=
+[Licensing::Module] Successfully connected to LicensingClient on channel: "LicenseClient-Windows" (connect: 0.00s, validation: 0.01s, handshake: 0.87s)
+[Licensing::IpcConnector] Successfully connected to: "LicenseClient-Windows-notifications" at "2026-12-09T03:17:57.6401478Z"
+[Licensing::Module] Licensing Background thread has ended after 0.88s
+
+COMMAND LINE ARGUMENTS:
+C:\Program Files\Unity\Hub\Editor\6000.6.0f1\Editor\Unity.exe
+-adb2
+-batchMode
+-noUpm
+-name
+AssetImportWorkerHW1
+-projectPath
+D:/Project Pengembangan Game/Tugas-Akhir/Tugas-Akhir-GameDev/Tugas-Akhir
+-logFile
+Logs/AssetImportWorkerHW1.log
+-srvPort
+58222
+-parentPid
+20384
+-analyticsCloudUserId
+anonymous
+-analyticsLocalProjectId
+e1f06bcc3fe87b243a70de95c6e30cb3
+-editorAnalyticsEnabled
+1
+-cbmEditorLicense
+aac3d7fa840c20241753ea3b59dc4a30b027a9db
+-cbmMachineId
+6ksJAq2ku0EqEme/GTnYdYaFIXA=
+-noDiagnosticSwitchPersistentStore
+-job-worker-count
+3
+-background-job-worker-count
+8
+-asset-garbage-collectors
+1
+-force-d3d12
+-name
+AssetImport
+Successfully changed project path to: D:/Project Pengembangan Game/Tugas-Akhir/Tugas-Akhir-GameDev/Tugas-Akhir
+D:/Project Pengembangan Game/Tugas-Akhir/Tugas-Akhir-GameDev/Tugas-Akhir
+[UnityMemory] Configuration Parameters - Can be set up in boot.config
+    "memorysetup-temp-allocator-size-gi-baking-worker=262144"
+    "memorysetup-temp-allocator-size-gi-baking-worker=262144"
+    "memorysetup-temp-allocator-size-gi-baking-worker=262144"
+    "memorysetup-temp-allocator-size-gi-baking-worker=262144"
+    "memorysetup-temp-allocator-size-gi-baking-worker=262144"
+    "memorysetup-temp-allocator-size-nav-mesh-worker=65536"
+    "memorysetup-temp-allocator-size-audio-worker=65536"
+    "memorysetup-temp-allocator-size-cloud-worker=32768"
+    "memorysetup-temp-allocator-size-gfx=262144"
+    "memorysetup-remapper-allocator-initial-capacity=32768"
+    "memorysetup-temp-allocator-size-preload-manager=33554432"
+    "memorysetup-allocator-temp-initial-block-size-main=262144"
+    "memorysetup-allocator-temp-initial-block-size-worker=262144"
+    "memorysetup-temp-allocator-size-job-worker=262144"
+    "memorysetup-temp-allocator-size-background-worker=32768"
+    "memorysetup-bucket-allocator-granularity=16"
+    "memorysetup-bucket-allocator-bucket-count=8"
+    "memorysetup-bucket-allocator-block-size=33554432"
+    "memorysetup-bucket-allocator-block-count=8"
+    "memorysetup-main-allocator-block-size=16777216"
+    "memorysetup-thread-allocator-block-size=16777216"
+    "memorysetup-main-allocator-mimalloc-enabled=1"
+    "memorysetup-gfx-main-allocator-block-size=16777216"
+    "memorysetup-gfx-thread-allocator-block-size=16777216"
+    "memorysetup-cache-allocator-block-size=4194304"
+    "memorysetup-typetree-allocator-block-size=2097152"
+    "memorysetup-profiler-bucket-allocator-granularity=16"
+    "memorysetup-profiler-bucket-allocator-bucket-count=8"
+    "memorysetup-profiler-bucket-allocator-block-size=33554432"
+    "memorysetup-profiler-bucket-allocator-block-count=8"
+    "memorysetup-profiler-allocator-block-size=16777216"
+    "memorysetup-profiler-editor-allocator-block-size=1048576"
+    "memorysetup-temp-allocator-size-main=16777216"
+    "memorysetup-job-temp-allocator-block-size=2097152"
+    "memorysetup-job-temp-allocator-block-size-background=1048576"
+    "memorysetup-job-temp-allocator-reduction-small-platforms=262144"
+Player connection [17224]  Target information:
+
+Player connection [17224]  * "[IP] 10.69.1.156 [Port] 0 [Flags] 2 [Guid] 488533019 [EditorId] 488533019 [Version] 1048832 [Id] WindowsEditor(7,PAVILIONGAME) [Debug] 1 [PackageName] WindowsEditor [ProjectName] Editor" 
+
+Player connection [17224] Host joined multi-casting on [225.0.0.222:54997]...
+Player connection [17224] Host joined alternative multi-casting on [225.0.0.222:34997]...
+JobSystem: Creating JobQueue using job-worker-count value 3
+Input System module state changed to: Initialized.
+[Physics::Module] Initialized fallback backend.
+[Physics::Module] Id: 0xdecafbad
+Library Redirect Path: Library/
+Initialising UDS system complete:
+  - System type: Client
+  - Resource namespace: 5a1a0101035550c02a073b182c25c7a8
+  - Shared memory size: 1073741824
+  - Command buffer id: 1052576
+  - Command buffer size: 8192
+  - Hashmap size: 4194304
+  - Service connected: true
+  - Service working directory: Library/DataStore/
+[Physics::Module] Selected backend.
+[Physics::Module] Name: PhysX
+[Physics::Module] Id: 0xf2b8ea05
+[Physics::Module] SDK Version: 4.1.2
+[Physics::Module] Integration Version: 1.0.0
+[Physics::Module] Threading Mode: Multi-Threaded
+Refreshing native plugins compatible for Editor in 42.18 ms, found 4 plugins.
+Initialize engine version: 6000.6.0f1 (f7f8ed4d1e24)
+[EntityIdStore] init: VM path (explicit commit), pageSize=4096, blockCount=1048576, entitiesPerBlock=256, slots reserved=4294967296 bytes
+[Subsystems] Discovering subsystems at path C:/Program Files/Unity/Hub/Editor/6000.6.0f1/Editor/Data/Resources/UnitySubsystems
+[Subsystems] Discovering subsystems at path D:/Project Pengembangan Game/Tugas-Akhir/Tugas-Akhir-GameDev/Tugas-Akhir/Assets
+Forcing GfxDevice: Direct3D 12
+GfxDevice: creating device client; kGfxThreadingModeNonThreaded
+d3d12: failed to query info queue interface (0x80004002).
+Direct3D:
+    Version:         Direct3D 12 [level 12.1]
+    Renderer:        NVIDIA GeForce GTX 1650 (ID=0x1f99)
+    Vendor:          NVIDIA
+    VRAM:            3935 MB
+    App VRAM Budget: 3344 MB
+    Driver:          32.0.16.2124
+Initialize mono
+Mono path[0] = 'C:/Program Files/Unity/Hub/Editor/6000.6.0f1/Editor/Data/Managed'
+Mono path[1] = 'C:/Program Files/Unity/Hub/Editor/6000.6.0f1/Editor/Data/BCLExtensions/runtime/netstandard2.1'
+Mono path[2] = 'C:/Program Files/Unity/Hub/Editor/6000.6.0f1/Editor/Data/MonoBleedingEdge/lib/mono/unityjit-win32'
+Mono config path = 'C:/Program Files/Unity/Hub/Editor/6000.6.0f1/Editor/Data/MonoBleedingEdge/etc'
+Using monoOptions --debugger-agent=transport=dt_socket,embedding=1,server=y,suspend=n,address=127.0.0.1:56780
+CodeReloadManager initialized
+Begin MonoManager ReloadAssembly
+Registering precompiled unity dll's ...
+Register platform support module: C:/Program Files/Unity/Hub/Editor/6000.6.0f1/Editor/Data/PlaybackEngines/WebGLSupport/UnityEditor.WebGL.Extensions.dll
+Register platform support module: C:/Program Files/Unity/Hub/Editor/6000.6.0f1/Editor/Data/PlaybackEngines/WindowsStandaloneSupport/UnityEditor.WindowsStandalone.Extensions.dll
+Registered in 0.004644 seconds.
+Native extension for WindowsStandalone target not found
+Native extension for WebGL target not found
+Package Manager log level set to [2]
+[Package Manager] Failed to launch server process. Reason: Unity was launched with the -noUpm command-line argument
+[Package Manager] Unable to send message (not connected to server process).
+[Package Manager] Cannot connect to Unity Package Manager local server
+ScheduleIndexationOnStartup MainProcess:False IndexOnStartup:False
+Scripting: successfully reloaded assembly
+- Finished resetting the current domain, in  1.289 seconds
+Domain Reload Profiling: 2658ms
+	BeginReloadAssembly (456ms)
+	RebuildCommonClasses (8ms)
+	RebuildNativeTypeToScriptingClass (32ms)
+	initialDomainReloadingComplete (150ms)
+	LoadAllAssembliesAndSetupDomain (722ms)
+		LoadAssemblies (448ms)
+		TypeCache.Refresh (476ms)
+			TypeCache.ScanAssembly (428ms)
+		AnalyzeDomain (1ms)
+	FinalizeReload (1290ms)
+		SetupLoadedEditorAssemblies (0ms)
+			LogAssemblyErrors (7ms)
+			InitializePlatformSupportModulesInManaged (3ms)
+			BeforeProcessingInitializeOnLoad (202ms)
+			ProcessInitializeOnLoadAttributes (154ms)
+			ProcessInitializeOnLoadMethodAttributes (693ms)
+Initializing Unity extensions:
+[Licensing::Client] Successfully resolved entitlement details
+[Licensing::Module] License group:
+  Id: 18968502788639-UnityPersXXXX
+  Product: Unity Personal
+  Type: Assigned
+  Expiration: Unlimited
+========================================================================
+Worker process is ready to serve import requests
+Import Worker Mode flag is 0x00
+Begin MonoManager ReloadAssembly
+Refreshing native plugins compatible for Editor in 3.77 ms, found 4 plugins.
+Native extension for WindowsStandalone target not found
+Native extension for WebGL target not found
+[Package Manager] Failed to launch server process. Reason: Unity was launched with the -noUpm command-line argument
+[Package Manager] Unable to send message (not connected to server process).
+[Package Manager] Cannot connect to Unity Package Manager local server
+[Package Manager] Failed to launch server process. Reason: Unity was launched with the -noUpm command-line argument
+[Package Manager] Unable to send message (not connected to server process).
+[Package Manager] Cannot connect to Unity Package Manager local server
+ScheduleIndexationOnStartup MainProcess:False IndexOnStartup:False
+Scripting: successfully reloaded assembly
+- Finished resetting the current domain, in  0.819 seconds
+Domain Reload Profiling: 2516ms
+	BeginReloadAssembly (416ms)
+		DisableScriptedObjects (19ms)
+		CreateAndSetChildDomain (67ms)
+	RebuildCommonClasses (12ms)
+	RebuildNativeTypeToScriptingClass (26ms)
+	initialDomainReloadingComplete (168ms)
+	LoadAllAssembliesAndSetupDomain (1074ms)
+		LoadAssemblies (607ms)
+		TypeCache.Refresh (285ms)
+			TypeCache.ScanAssembly (264ms)
+		AnalyzeDomain (159ms)
+			BuildScriptInfoCaches (151ms)
+			ResolveRequiredComponents (5ms)
+	FinalizeReload (820ms)
+		SetupLoadedEditorAssemblies (0ms)
+			LogAssemblyErrors (3ms)
+			InitializePlatformSupportModulesInManaged (3ms)
+			BeforeProcessingInitializeOnLoad (145ms)
+			ProcessInitializeOnLoadAttributes (345ms)
+			ProcessInitializeOnLoadMethodAttributes (43ms)
+			AfterProcessingInitializeOnLoad (13ms)
+		AwakeInstancesAfterBackupRestoration (9ms)
+AcceleratorClientConnectionCallback - disconnected - :0
+Launched and connected shader compiler UnityShaderCompiler.exe after 0.02 seconds
+Unloading 0 Unused Serialized files (Serialized files now loaded: 0)
+Unloading 4301 unused Assets / (1.6 MB). Loaded Objects now: 4971.
+Memory consumption went from 267.1 MB to 265.5 MB.
+Total: 7.057100 ms (FindLiveObjects: 0.856500 ms CreateObjectMapping: 0.403400 ms MarkObjects: 4.563500 ms  DeleteObjects: 0.981700 ms)
+
+========================================================================
+Received Prepare
+Couldn't register non-exiting asset root folder: 'Assets'
+AssetDatabase failed to register asset folder Assets
+AcceleratorClientConnectionCallback - disconnected - :0
+[Licensing::Client] Successfully resolved entitlement details
+Begin MonoManager ReloadAssembly
+IOException: Sharing violation on path D:\Project Pengembangan Game\Tugas-Akhir\Tugas-Akhir-GameDev\Tugas-Akhir\ProjectSettings\Packages\com.unity.testtools.codecoverage\Settings.json
+  at System.IO.FileStream..ctor (System.String path, System.IO.FileMode mode, System.IO.FileAccess access, System.IO.FileShare share, System.Int32 bufferSize, System.Boolean anonymous, System.IO.FileOptions options) [0x0019e] in <c5ae8a4eeb824526b5df2932bc2395e0>:0 
+  at System.IO.FileStream..ctor (System.String path, System.IO.FileMode mode, System.IO.FileAccess access, System.IO.FileShare share, System.Int32 bufferSize, System.IO.FileOptions options) [0x00000] in <c5ae8a4eeb824526b5df2932bc2395e0>:0 
+  at (wrapper remoting-invoke-with-check) System.IO.FileStream..ctor(string,System.IO.FileMode,System.IO.FileAccess,System.IO.FileShare,int,System.IO.FileOptions)
+  at System.IO.StreamWriter..ctor (System.String path, System.Boolean append, System.Text.Encoding encoding, System.Int32 bufferSize) [0x00055] in <c5ae8a4eeb824526b5df2932bc2395e0>:0 
+  at System.IO.StreamWriter..ctor (System.String path) [0x00008] in <c5ae8a4eeb824526b5df2932bc2395e0>:0 
+  at (wrapper remoting-invoke-with-check) System.IO.StreamWriter..ctor(string)
+  at System.IO.File.WriteAllText (System.String path, System.String contents) [0x00026] in <c5ae8a4eeb824526b5df2932bc2395e0>:0 
+  at UnityEditor.SettingsManagement.FileSettingsRepository.Save () [0x000e2] in .\Library\PackageCache\com.unity.settings-manager@0b8638c5ce86\Editor\FileSettingsRepository.cs:152 
+  at UnityEditor.AssemblyReloadEvents.OnBeforeAssemblyReload () [0x0003b] in <2194b77af8ea43e69caba13ba778a69a>:0 
+UnityEngine.StackTraceUtility:ExtractStringFromExceptionInternal(Object, String&, String&)
+
+(Filename: ./Library/PackageCache/com.unity.settings-manager@0b8638c5ce86/Editor/FileSettingsRepository.cs Line: 152)
+
+Native extension for WindowsStandalone target not found
+Native extension for WebGL target not found
+[Package Manager] Failed to launch server process. Reason: Unity was launched with the -noUpm command-line argument
+[Package Manager] Unable to send message (not connected to server process).
+[Package Manager] Cannot connect to Unity Package Manager local server
+ScheduleIndexationOnStartup MainProcess:False IndexOnStartup:True
+Scripting: successfully reloaded assembly
+- Finished resetting the current domain, in  0.772 seconds
+Domain Reload Profiling: 2007ms
+	BeginReloadAssembly (477ms)
+		DisableScriptedObjects (18ms)
+		CreateAndSetChildDomain (81ms)
+	RebuildCommonClasses (49ms)
+	RebuildNativeTypeToScriptingClass (122ms)
+	initialDomainReloadingComplete (184ms)
+	LoadAllAssembliesAndSetupDomain (401ms)
+		LoadAssemblies (378ms)
+		TypeCache.Refresh (23ms)
+			TypeCache.ScanAssembly (13ms)
+		AnalyzeDomain (22ms)
+			BuildScriptInfoCaches (20ms)
+	FinalizeReload (773ms)
+		SetupLoadedEditorAssemblies (0ms)
+			LogAssemblyErrors (4ms)
+			InitializePlatformSupportModulesInManaged (3ms)
+			BeforeProcessingInitializeOnLoad (227ms)
+			ProcessInitializeOnLoadAttributes (180ms)
+			ProcessInitializeOnLoadMethodAttributes (53ms)
+			AfterProcessingInitializeOnLoad (18ms)
+		AwakeInstancesAfterBackupRestoration (15ms)
+Unloading 0 Unused Serialized files (Serialized files now loaded: 0)
+Unloading 483 unused Assets / (161.4 KB). Loaded Objects now: 1178.
+Memory consumption went from 215.3 MB to 215.2 MB.
+Total: 7.274600 ms (FindLiveObjects: 0.313700 ms CreateObjectMapping: 0.045200 ms MarkObjects: 6.526100 ms  DeleteObjects: 0.131900 ms)
+
+Prepare: number of updated asset objects reloaded= 2
+========================================================================
+Received Import Request.
+  Time of request: 2026-12-09T03:19:22.2580795Z
+  Time since last request: 4836.90946929999973 seconds.
+  importAddress: GUID: b73b3de0d473d4a1c887ab31f69b1a8d - Path: Packages/com.unity.ide.visualstudio/Editor/Testing/TestAdaptor.cs - Importer: ScriptedImporter/UnityEditor.QuickSearchModule:UnityEditor.Search:ASIAI0B
+Importing 'GUID: b73b3de0d473d4a1c887ab31f69b1a8d - Path: Packages/com.unity.ide.visualstudio/Editor/Testing/TestAdaptor.cs - Importer: ScriptedImporter/UnityEditor.QuickSearchModule:UnityEditor.Search:ASIAI0B' with importer (ScriptedImporter : UnityEditor.QuickSearchModule:UnityEditor.Search:ASIAI0B)
+Imported 'GUID: b73b3de0d473d4a1c887ab31f69b1a8d' -> (Import Result ID: '74c161ab6b5a55745d13857558d7d408') in 0.141 seconds [static and dynamic dependencies]. Details - ImportResultOutputID=4a0f1b06390191c788e7876af9489326 DependenciesID=5cd527fc9cd734d81403d965e41ec006 StaticDependenciesID=07e99c7fa9d1a3d7f28e77fdf6b77ac9 
+Number of updated asset objects reloaded before import = 0
+Number of asset objects unloaded after import = 0
+========================================================================
+Received Import Request.
+  Time of request: 2026-12-09T03:19:22.401525Z
+  Time since last request: 0.0006339 seconds.
+  importAddress: GUID: 5c1b8a755d2c97640bbb207c43f4cf61 - Path: Packages/com.unity.ide.visualstudio/Editor/SolutionProjectEntry.cs - Importer: ScriptedImporter/UnityEditor.QuickSearchModule:UnityEditor.Search:ASIAI0B
+Importing 'GUID: 5c1b8a755d2c97640bbb207c43f4cf61 - Path: Packages/com.unity.ide.visualstudio/Editor/SolutionProjectEntry.cs - Importer: ScriptedImporter/UnityEditor.QuickSearchModule:UnityEditor.Search:ASIAI0B' with importer (ScriptedImporter : UnityEditor.QuickSearchModule:UnityEditor.Search:ASIAI0B)
+Imported 'GUID: 5c1b8a755d2c97640bbb207c43f4cf61' -> (Import Result ID: 'e7b48b77e1cee3a36ef6c7d31c6bfbc7') in 0.002 seconds [static and dynamic dependencies]. Details - ImportResultOutputID=56a9da376219a16396733c537a81a84d DependenciesID=687940e5230c1cc537f20b4032cc3842 StaticDependenciesID=6938db1261c82ba5f1ff5c5794f5192b 
+Number of updated asset objects reloaded before import = 0
+Number of asset objects unloaded after import = 0
+========================================================================
+Received Import Request.
+  Time of request: 2026-12-09T03:19:22.4038233Z
+  Time since last request: 0.0006222 seconds.
+  importAddress: GUID: f7b5530092b3a7646bdc7865f1f6ee94 - Path: Packages/com.unity.ide.visualstudio/Editor/Cli.cs - Importer: ScriptedImporter/UnityEditor.QuickSearchModule:UnityEditor.Search:ASIAI0B
+Importing 'GUID: f7b5530092b3a7646bdc7865f1f6ee94 - Path: Packages/com.unity.ide.visualstudio/Editor/Cli.cs - Importer: ScriptedImporter/UnityEditor.QuickSearchModule:UnityEditor.Search:ASIAI0B' with importer (ScriptedImporter : UnityEditor.QuickSearchModule:UnityEditor.Search:ASIAI0B)
+Imported 'GUID: f7b5530092b3a7646bdc7865f1f6ee94' -> (Import Result ID: 'd1b92d2bce8e8f4f6f905ca27d2b7eb0') in 0.002 seconds [static and dynamic dependencies]. Details - ImportResultOutputID=5a17d5f1050846f0a510534252e7eca9 DependenciesID=620ae46ef67b7e7054a81e1c65a897fe StaticDependenciesID=31398e6dd497873eff3ece03d4e55e3b 
+Number of updated asset objects reloaded before import = 0
+Number of asset objects unloaded after import = 0
+========================================================================
+Received Import Request.
+  Time of request: 2026-12-09T03:19:22.4064187Z
+  Time since last request: 0.0009526 seconds.
+  importAddress: GUID: 3070b6395b0f5f04faaab13164c6256d - Path: Packages/com.unity.ide.visualstudio/Editor/ProjectGeneration/LegacyStyleProjectGeneration.cs - Importer: ScriptedImporter/UnityEditor.QuickSearchModule:UnityEditor.Search:ASIAI0B
+Importing 'GUID: 3070b6395b0f5f04faaab13164c6256d - Path: Packages/com.unity.ide.visualstudio/Editor/ProjectGeneration/LegacyStyleProjectGeneration.cs - Importer: ScriptedImporter/UnityEditor.QuickSearchModule:UnityEditor.Search:ASIAI0B' with importer (ScriptedImporter : UnityEditor.QuickSearchModule:UnityEditor.Search:ASIAI0B)
+Imported 'GUID: 3070b6395b0f5f04faaab13164c6256d' -> (Import Result ID: '8c680ff39e6c7dc10e873e2e9d6965bd') in 0.002 seconds [static and dynamic dependencies]. Details - ImportResultOutputID=ac9b686185a69e2191cd78c6f36842fb DependenciesID=2d3c10cd2c2ad10808e70993b04d3443 StaticDependenciesID=a03e3d9030bef4d3f0c9507ac070f147 
+Number of updated asset objects reloaded before import = 0
+Number of asset objects unloaded after import = 0
+========================================================================
+Received Import Request.
+  Time of request: 2026-12-09T03:19:22.4089123Z
+  Time since last request: 0.0007812 seconds.
+  importAddress: GUID: cd78ce5b75b8be84d8b94cd99903161f - Path: Packages/com.unity.ide.visualstudio/CONTRIBUTING.md - Importer: ScriptedImporter/UnityEditor.QuickSearchModule:UnityEditor.Search:ASIAI0B
+Importing 'GUID: cd78ce5b75b8be84d8b94cd99903161f - Path: Packages/com.unity.ide.visualstudio/CONTRIBUTING.md - Importer: ScriptedImporter/UnityEditor.QuickSearchModule:UnityEditor.Search:ASIAI0B' with importer (ScriptedImporter : UnityEditor.QuickSearchModule:UnityEditor.Search:ASIAI0B)
+Imported 'GUID: cd78ce5b75b8be84d8b94cd99903161f' -> (Import Result ID: '29c812122fec15576e87d8461a1cb976') in 0.002 seconds [static and dynamic dependencies]. Details - ImportResultOutputID=76c2357adc683f9dd83b8767f2e6f4f9 DependenciesID=75e36343d51f7e4fb76328e61e37d06e StaticDependenciesID=3d5da7662bac8de2e20218fa6a7937f1 
+Number of updated asset objects reloaded before import = 0
+Number of asset objects unloaded after import = 1
+========================================================================
+Received Import Request.
+  Time of request: 2026-12-09T03:19:22.4119899Z
+  Time since last request: 0.000821 seconds.
+  importAddress: GUID: 0173aff8c07e06b42af07ebdd7f08032 - Path: Packages/com.unity.ide.visualstudio/Editor/VisualStudioEditor.cs - Importer: ScriptedImporter/UnityEditor.QuickSearchModule:UnityEditor.Search:ASIAI0B
+Importing 'GUID: 0173aff8c07e06b42af07ebdd7f08032 - Path: Packages/com.unity.ide.visualstudio/Editor/VisualStudioEditor.cs - Importer: ScriptedImporter/UnityEditor.QuickSearchModule:UnityEditor.Search:ASIAI0B' with importer (ScriptedImporter : UnityEditor.QuickSearchModule:UnityEditor.Search:ASIAI0B)
+Imported 'GUID: 0173aff8c07e06b42af07ebdd7f08032' -> (Import Result ID: '4477b07eb7d455af14a5d48d6b1ea188') in 0.002 seconds [static and dynamic dependencies]. Details - ImportResultOutputID=227c8dc5074367ee5d293d32b187df28 DependenciesID=92954a6d4334862fe0a2a670557097d6 StaticDependenciesID=db4816cd1808883456357c7ec0a42e45 
+Number of updated asset objects reloaded before import = 0
+Number of asset objects unloaded after import = 0
+========================================================================
+Received Import Request.
+  Time of request: 2026-12-09T03:19:22.4153768Z
+  Time since last request: 0.0009527 seconds.
+  importAddress: GUID: 48fcd6ebd5ce8fd4cbe931895233677d - Path: Packages/com.unity.ide.visualstudio/Editor/VisualStudioIntegration.cs - Importer: ScriptedImporter/UnityEditor.QuickSearchModule:UnityEditor.Search:ASIAI0B
+Importing 'GUID: 48fcd6ebd5ce8fd4cbe931895233677d - Path: Packages/com.unity.ide.visualstudio/Editor/VisualStudioIntegration.cs - Importer: ScriptedImporter/UnityEditor.QuickSearchModule:UnityEditor.Search:ASIAI0B' with importer (ScriptedImporter : UnityEditor.QuickSearchModule:UnityEditor.Search:ASIAI0B)
+Imported 'GUID: 48fcd6ebd5ce8fd4cbe931895233677d' -> (Import Result ID: '68e09cff1008955ed3088b51a89a547f') in 0.002 seconds [static and dynamic dependencies]. Details - ImportResultOutputID=edc184de06cc39617d37984fdc97c862 DependenciesID=d2f76c62e4707f007bfaaa70282136eb StaticDependenciesID=85b035757fb46d09f2e35bfa3a5211c8 
+Number of updated asset objects reloaded before import = 0
+Number of asset objects unloaded after import = 0
+========================================================================
+Received Import Request.
+  Time of request: 2026-12-09T03:19:22.4180049Z
+  Time since last request: 0.0009213 seconds.
+  importAddress: GUID: fa7011e2ea1ff024083fea2179f3df08 - Path: Packages/com.unity.ide.visualstudio/Editor/ProjectGeneration/ProjectProperties.cs - Importer: ScriptedImporter/UnityEditor.QuickSearchModule:UnityEditor.Search:ASIAI0B
+Importing 'GUID: fa7011e2ea1ff024083fea2179f3df08 - Path: Packages/com.unity.ide.visualstudio/Editor/ProjectGeneration/ProjectProperties.cs - Importer: ScriptedImporter/UnityEditor.QuickSearchModule:UnityEditor.Search:ASIAI0B' with importer (ScriptedImporter : UnityEditor.QuickSearchModule:UnityEditor.Search:ASIAI0B)
+Imported 'GUID: fa7011e2ea1ff024083fea2179f3df08' -> (Import Result ID: '4890ec9f12c9f4dac512c9f3f9c4ae6d') in 0.004 seconds [static and dynamic dependencies]. Details - ImportResultOutputID=0421098d2b001fd1380eea4f2f1ad295 DependenciesID=e5e37f77dbe58efe699e118d6f3ddbe0 StaticDependenciesID=04717c9f65b812df9d0344468e8f7988 
+Number of updated asset objects reloaded before import = 0
+Number of asset objects unloaded after import = 0
+========================================================================
+Received Import Request.
+  Time of request: 2026-12-09T03:19:22.4230463Z
+  Time since last request: 0.0004927 seconds.
+  importAddress: GUID: a8c76505bcc613640ade706bdb0f1cba - Path: Packages/com.unity.ide.visualstudio/Editor/UnityInstallation.cs - Importer: ScriptedImporter/UnityEditor.QuickSearchModule:UnityEditor.Search:ASIAI0B
+Importing 'GUID: a8c76505bcc613640ade706bdb0f1cba - Path: Packages/com.unity.ide.visualstudio/Editor/UnityInstallation.cs - Importer: ScriptedImporter/UnityEditor.QuickSearchModule:UnityEditor.Search:ASIAI0B' with importer (ScriptedImporter : UnityEditor.QuickSearchModule:UnityEditor.Search:ASIAI0B)
+Imported 'GUID: a8c76505bcc613640ade706bdb0f1cba' -> (Import Result ID: 'b914f58c4b24af667c90e8f8b823b96e') in 0.002 seconds [static and dynamic dependencies]. Details - ImportResultOutputID=bb626b1e2a77e861242e644952d44713 DependenciesID=28ce02bdeec610af3a807b7a4dd5f0c5 StaticDependenciesID=23ed7672f5b194f05e763b5a6ced11a8 
+Number of updated asset objects reloaded before import = 0
+Number of asset objects unloaded after import = 0
+========================================================================
+Received Import Request.
+  Time of request: 2026-12-09T03:19:22.4257511Z
+  Time since last request: 0.0005943 seconds.
+  importAddress: GUID: 6022bdd5b2896a54f94123b812705321 - Path: Packages/com.unity.ide.visualstudio/CHANGELOG.md - Importer: ScriptedImporter/UnityEditor.QuickSearchModule:UnityEditor.Search:ASIAI0B
+Importing 'GUID: 6022bdd5b2896a54f94123b812705321 - Path: Packages/com.unity.ide.visualstudio/CHANGELOG.md - Importer: ScriptedImporter/UnityEditor.QuickSearchModule:UnityEditor.Search:ASIAI0B' with importer (ScriptedImporter : UnityEditor.QuickSearchModule:UnityEditor.Search:ASIAI0B)
+Imported 'GUID: 6022bdd5b2896a54f94123b812705321' -> (Import Result ID: '3b8bfb9c16c0dbe2f8851f20e1ba1f3a') in 0.012 seconds [static and dynamic dependencies]. Details - ImportResultOutputID=84ae0025886be18063c08e67659b123c DependenciesID=4f34b7a8e155310d3ec896d3f443108f StaticDependenciesID=fe607b964f00d320e7895d5b4ad8204f 
+Number of updated asset objects reloaded before import = 0
+Number of asset objects unloaded after import = 1
+========================================================================
+Received Import Request.
+  Time of request: 2026-12-09T03:19:22.4384745Z
+  Time since last request: 0.0004783 seconds.
+  importAddress: GUID: 829d4d6bc39fd1044ba4c5fc2a9c911f - Path: Packages/com.unity.ide.visualstudio/Editor/SolutionProperties.cs - Importer: ScriptedImporter/UnityEditor.QuickSearchModule:UnityEditor.Search:ASIAI0B
+Importing 'GUID: 829d4d6bc39fd1044ba4c5fc2a9c911f - Path: Packages/com.unity.ide.visualstudio/Editor/SolutionProperties.cs - Importer: ScriptedImporter/UnityEditor.QuickSearchModule:UnityEditor.Search:ASIAI0B' with importer (ScriptedImporter : UnityEditor.QuickSearchModule:UnityEditor.Search:ASIAI0B)
+Imported 'GUID: 829d4d6bc39fd1044ba4c5fc2a9c911f' -> (Import Result ID: 'dec4a8c90e15690a72dadcefbf963b2d') in 0.001 seconds [static and dynamic dependencies]. Details - ImportResultOutputID=d86e75617e90ae781a79621ba1c40224 DependenciesID=a4b59a820b4c2a09b2c2eea64fe7b0bc StaticDependenciesID=80b713aa4cc875f89f8c12cb4b137cb3 
+Number of updated asset objects reloaded before import = 0
+Number of asset objects unloaded after import = 0
+========================================================================
+Received Import Request.
+  Time of request: 2026-12-09T03:19:22.4401335Z
+  Time since last request: 0.0002046 seconds.
+  importAddress: GUID: a31a332ce3485f00f7df8d987302a29c - Path: Packages/com.unity.modules.unitywebrequesttexture/package.ModuleCompilationTrigger - Importer: ScriptedImporter/UnityEditor.QuickSearchModule:UnityEditor.Search:ASIAI0B
+Importing 'GUID: a31a332ce3485f00f7df8d987302a29c - Path: Packages/com.unity.modules.unitywebrequesttexture/package.ModuleCompilationTrigger - Importer: ScriptedImporter/UnityEditor.QuickSearchModule:UnityEditor.Search:ASIAI0B' with importer (ScriptedImporter : UnityEditor.QuickSearchModule:UnityEditor.Search:ASIAI0B)
+Imported 'GUID: a31a332ce3485f00f7df8d987302a29c' -> (Import Result ID: '3e84fc79b4d988c2f4783bc611aa7e91') in 0.002 seconds [static and dynamic dependencies]. Details - ImportResultOutputID=23e2c3431a2a1ae9910394ee243b7172 DependenciesID=44c7946694764bf4df122c146a9e806e StaticDependenciesID=4583271c95369b5f2338f4a62f534d31 
+Number of updated asset objects reloaded before import = 0
+Number of asset objects unloaded after import = 1
+========================================================================
+Received Import Request.
+  Time of request: 2026-12-09T03:19:22.4421122Z
+  Time since last request: 0.0002212 seconds.
+  importAddress: GUID: 5e249ae353801f043a6e4173410c6152 - Path: Packages/com.unity.ide.visualstudio/Editor/Messaging/Messenger.cs - Importer: ScriptedImporter/UnityEditor.QuickSearchModule:UnityEditor.Search:ASIAI0B
+Importing 'GUID: 5e249ae353801f043a6e4173410c6152 - Path: Packages/com.unity.ide.visualstudio/Editor/Messaging/Messenger.cs - Importer: ScriptedImporter/UnityEditor.QuickSearchModule:UnityEditor.Search:ASIAI0B' with importer (ScriptedImporter : UnityEditor.QuickSearchModule:UnityEditor.Search:ASIAI0B)
+Imported 'GUID: 5e249ae353801f043a6e4173410c6152' -> (Import Result ID: 'db9e982d8879069e94897820003e9bad') in 0.002 seconds [static and dynamic dependencies]. Details - ImportResultOutputID=2355a0dd9e0fc152957e466a0502c740 DependenciesID=1286ba2b29993a9eaa069abac5954395 StaticDependenciesID=199ea81fcfb311b3782a8f150e4e39be 
+Number of updated asset objects reloaded before import = 0
+Number of asset objects unloaded after import = 0
+========================================================================
+Received Import Request.
+  Time of request: 2026-12-09T03:19:22.4446282Z
+  Time since last request: 0.0002827 seconds.
+  importAddress: GUID: 4b518b37798c97b0f860962cbf615533 - Path: Packages/com.unity.modules.unitywebrequestaudio/package.json - Importer: ScriptedImporter/UnityEditor.QuickSearchModule:UnityEditor.Search:ASIAI0B
+Importing 'GUID: 4b518b37798c97b0f860962cbf615533 - Path: Packages/com.unity.modules.unitywebrequestaudio/package.json - Importer: ScriptedImporter/UnityEditor.QuickSearchModule:UnityEditor.Search:ASIAI0B' with importer (ScriptedImporter : UnityEditor.QuickSearchModule:UnityEditor.Search:ASIAI0B)
+Imported 'GUID: 4b518b37798c97b0f860962cbf615533' -> (Import Result ID: '4effc74e231c4aee10b8713069c57e61') in 0.001 seconds [static and dynamic dependencies]. Details - ImportResultOutputID=cb52fcafd0945547ff1e01c5a9888d2f DependenciesID=ab8ed9de7001aab3f89cd00a0e306238 StaticDependenciesID=0752fc54b2724d0f2db316da1287540c 
+Number of updated asset objects reloaded before import = 0
+Number of asset objects unloaded after import = 1
+========================================================================
+Received Import Request.
+  Time of request: 2026-12-09T03:19:22.4464084Z
+  Time since last request: 0.0002143 seconds.
+  importAddress: GUID: 8e6c7ea7c059fb547b6723aaf225900b - Path: Packages/com.unity.ide.visualstudio/Editor/Image.cs - Importer: ScriptedImporter/UnityEditor.QuickSearchModule:UnityEditor.Search:ASIAI0B
+Importing 'GUID: 8e6c7ea7c059fb547b6723aaf225900b - Path: Packages/com.unity.ide.visualstudio/Editor/Image.cs - Importer: ScriptedImporter/UnityEditor.QuickSearchModule:UnityEditor.Search:ASIAI0B' with importer (ScriptedImporter : UnityEditor.QuickSearchModule:UnityEditor.Search:ASIAI0B)
+Imported 'GUID: 8e6c7ea7c059fb547b6723aaf225900b' -> (Import Result ID: 'fd5af6a4eba24165fdd26067aaace143') in 0.001 seconds [static and dynamic dependencies]. Details - ImportResultOutputID=63363b4d27b8e7b09cfa2ddf53caf0e4 DependenciesID=a6a9d12e0c9eee39f5524c4bcd8bcd3c StaticDependenciesID=93fd9ff31cf51b212b2ff0229c2019bb 
+Number of updated asset objects reloaded before import = 0
+Number of asset objects unloaded after import = 0
+========================================================================
+Received Import Request.
+  Time of request: 2026-12-09T03:19:22.4479352Z
+  Time since last request: 0.0002076 seconds.
+  importAddress: GUID: a1c42005fe7c5d78585a77ce396a5eea - Path: Packages/com.unity.modules.tilemap/package.ModuleCompilationTrigger - Importer: ScriptedImporter/UnityEditor.QuickSearchModule:UnityEditor.Search:ASIAI0B
+Importing 'GUID: a1c42005fe7c5d78585a77ce396a5eea - Path: Packages/com.unity.modules.tilemap/package.ModuleCompilationTrigger - Importer: ScriptedImporter/UnityEditor.QuickSearchModule:UnityEditor.Search:ASIAI0B' with importer (ScriptedImporter : UnityEditor.QuickSearchModule:UnityEditor.Search:ASIAI0B)
+Imported 'GUID: a1c42005fe7c5d78585a77ce396a5eea' -> (Import Result ID: 'd80666b1c4993129b9761f1b6717da0b') in 0.001 seconds [static and dynamic dependencies]. Details - ImportResultOutputID=5aad88295e142790993c47d709bf4ed0 DependenciesID=9045bb8f0fb1eae47a37d2c613c551c5 StaticDependenciesID=d3b8a6e1f852de8c9ffffb4313c858c2 
+Number of updated asset objects reloaded before import = 0
+Number of asset objects unloaded after import = 1
+========================================================================
+Received Import Request.
+  Time of request: 2026-12-09T03:19:22.4494249Z
+  Time since last request: 0.0001956 seconds.
+  importAddress: GUID: ded625cf0d03fa94c9f939fd13ced18d - Path: Packages/com.unity.ide.visualstudio/Editor/Messaging/TcpListener.cs - Importer: ScriptedImporter/UnityEditor.QuickSearchModule:UnityEditor.Search:ASIAI0B
+Importing 'GUID: ded625cf0d03fa94c9f939fd13ced18d - Path: Packages/com.unity.ide.visualstudio/Editor/Messaging/TcpListener.cs - Importer: ScriptedImporter/UnityEditor.QuickSearchModule:UnityEditor.Search:ASIAI0B' with importer (ScriptedImporter : UnityEditor.QuickSearchModule:UnityEditor.Search:ASIAI0B)
+Imported 'GUID: ded625cf0d03fa94c9f939fd13ced18d' -> (Import Result ID: 'cf2bba5e31498a4357d766a0883f6b4f') in 0.001 seconds [static and dynamic dependencies]. Details - ImportResultOutputID=acea845c05619c4f555ca74c2cf73d1a DependenciesID=e425a4bb18041933e789d92141c1ca44 StaticDependenciesID=2b3dd411517474453de1c9268b7e9621 
+Number of updated asset objects reloaded before import = 0
+Number of asset objects unloaded after import = 0
+========================================================================
+Received Import Request.
+  Time of request: 2026-12-09T03:19:22.4510742Z
+  Time since last request: 0.0003039 seconds.
+  importAddress: GUID: bb86eea06f54fb24caa7046a8a764945 - Path: Packages/com.unity.ide.visualstudio/Editor/VisualStudioInstallation.cs - Importer: ScriptedImporter/UnityEditor.QuickSearchModule:UnityEditor.Search:ASIAI0B
+Importing 'GUID: bb86eea06f54fb24caa7046a8a764945 - Path: Packages/com.unity.ide.visualstudio/Editor/VisualStudioInstallation.cs - Importer: ScriptedImporter/UnityEditor.QuickSearchModule:UnityEditor.Search:ASIAI0B' with importer (ScriptedImporter : UnityEditor.QuickSearchModule:UnityEditor.Search:ASIAI0B)
+Imported 'GUID: bb86eea06f54fb24caa7046a8a764945' -> (Import Result ID: '5a493067c88c7d82cccfe376cd0c0573') in 0.001 seconds [static and dynamic dependencies]. Details - ImportResultOutputID=5563e1509392d67fb2c8eb6eaa184fbb DependenciesID=4013a2e2e1fa4c03a4d4aa9b3d8f3fa5 StaticDependenciesID=467fc536258a9adf1efb9bdf1ef353c0 
+Number of updated asset objects reloaded before import = 0
+Number of asset objects unloaded after import = 0
+========================================================================
+Received Import Request.
+  Time of request: 2026-12-09T03:19:22.4528037Z
+  Time since last request: 0.0002084 seconds.
+  importAddress: GUID: 40bf3cec17fa0b49fe04443c8332d638 - Path: Packages/com.unity.modules.jsonserialize/package.json - Importer: ScriptedImporter/UnityEditor.QuickSearchModule:UnityEditor.Search:ASIAI0B
+Importing 'GUID: 40bf3cec17fa0b49fe04443c8332d638 - Path: Packages/com.unity.modules.jsonserialize/package.json - Importer: ScriptedImporter/UnityEditor.QuickSearchModule:UnityEditor.Search:ASIAI0B' with importer (ScriptedImporter : UnityEditor.QuickSearchModule:UnityEditor.Search:ASIAI0B)
+Imported 'GUID: 40bf3cec17fa0b49fe04443c8332d638' -> (Import Result ID: '81557713189f06440f2d78e3d6ad0b3a') in 0.001 seconds [static and dynamic dependencies]. Details - ImportResultOutputID=7e579a48f9c49b710affa653f33098f5 DependenciesID=6253bb6d5998a4aeca7a06b189b25948 StaticDependenciesID=425159741468d21d134d0cbbc1308907 
+Number of updated asset objects reloaded before import = 0
+Number of asset objects unloaded after import = 1
+========================================================================
+Received Import Request.
+  Time of request: 2026-12-09T03:19:22.4541622Z
+  Time since last request: 0.0001707 seconds.
+  importAddress: GUID: f3edbdc86577af648a23263aa75161e1 - Path: Packages/com.unity.ide.visualstudio/Editor/Messaging/MessageType.cs - Importer: ScriptedImporter/UnityEditor.QuickSearchModule:UnityEditor.Search:ASIAI0B
+Importing 'GUID: f3edbdc86577af648a23263aa75161e1 - Path: Packages/com.unity.ide.visualstudio/Editor/Messaging/MessageType.cs - Importer: ScriptedImporter/UnityEditor.QuickSearchModule:UnityEditor.Search:ASIAI0B' with importer (ScriptedImporter : UnityEditor.QuickSearchModule:UnityEditor.Search:ASIAI0B)
+Imported 'GUID: f3edbdc86577af648a23263aa75161e1' -> (Import Result ID: 'b2cc4cbc93180d3388db7e1c9bcd118b') in 0.001 seconds [static and dynamic dependencies]. Details - ImportResultOutputID=045eeddf5901acc421c5da3bc28026ca DependenciesID=38539b03541c38f81baffe370ad1475c StaticDependenciesID=cfd2486ea24ebd3956137988a01e2cfc 
+Number of updated asset objects reloaded before import = 0
+Number of asset objects unloaded after import = 0
+========================================================================
+Received Import Request.
+  Time of request: 2026-12-09T03:19:22.4559578Z
+  Time since last request: 0.0005879 seconds.
+  importAddress: GUID: d3cbe921f7b3d9a3257e7c61a5761796 - Path: Packages/com.unity.modules.terrainphysics/package.json - Importer: ScriptedImporter/UnityEditor.QuickSearchModule:UnityEditor.Search:ASIAI0B
+Importing 'GUID: d3cbe921f7b3d9a3257e7c61a5761796 - Path: Packages/com.unity.modules.terrainphysics/package.json - Importer: ScriptedImporter/UnityEditor.QuickSearchModule:UnityEditor.Search:ASIAI0B' with importer (ScriptedImporter : UnityEditor.QuickSearchModule:UnityEditor.Search:ASIAI0B)
+Imported 'GUID: d3cbe921f7b3d9a3257e7c61a5761796' -> (Import Result ID: '800166bd9dd6ed76e9fa09e326868320') in 0.001 seconds [static and dynamic dependencies]. Details - ImportResultOutputID=3f645b08cc4712d120ec94f7fb991e71 DependenciesID=b87c723f936a98967ca8849ece4fc4b0 StaticDependenciesID=b157dca3c56a913341106c5eca26665f 
+Number of updated asset objects reloaded before import = 0
+Number of asset objects unloaded after import = 1
+========================================================================
+Received Import Request.
+  Time of request: 2026-12-09T03:19:22.4575172Z
+  Time since last request: 0.0002411 seconds.
+  importAddress: GUID: abe003ac6fee32e4892100a78f555011 - Path: Packages/com.unity.ide.visualstudio/Editor/Discovery.cs - Importer: ScriptedImporter/UnityEditor.QuickSearchModule:UnityEditor.Search:ASIAI0B
+Importing 'GUID: abe003ac6fee32e4892100a78f555011 - Path: Packages/com.unity.ide.visualstudio/Editor/Discovery.cs - Importer: ScriptedImporter/UnityEditor.QuickSearchModule:UnityEditor.Search:ASIAI0B' with importer (ScriptedImporter : UnityEditor.QuickSearchModule:UnityEditor.Search:ASIAI0B)
+Imported 'GUID: abe003ac6fee32e4892100a78f555011' -> (Import Result ID: '5515dbb675b27b5474013210c22d9137') in 0.002 seconds [static and dynamic dependencies]. Details - ImportResultOutputID=5e0b914d4079b74bb3fa74d029a14834 DependenciesID=397b7f23c2639b4629dfc3750e208992 StaticDependenciesID=027fd7bb1fbb5bd36ed8b7ebec961dec 
+Number of updated asset objects reloaded before import = 0
+Number of asset objects unloaded after import = 0
+========================================================================
+Received Import Request.
+  Time of request: 2026-12-09T03:19:22.4594358Z
+  Time since last request: 0.0002535 seconds.
+  importAddress: GUID: c94f13e05ef0a7a49bdd39f197f39e5e - Path: Packages/com.unity.ide.visualstudio/Editor/ProjectGeneration/GeneratorFactory.cs - Importer: ScriptedImporter/UnityEditor.QuickSearchModule:UnityEditor.Search:ASIAI0B
+Importing 'GUID: c94f13e05ef0a7a49bdd39f197f39e5e - Path: Packages/com.unity.ide.visualstudio/Editor/ProjectGeneration/GeneratorFactory.cs - Importer: ScriptedImporter/UnityEditor.QuickSearchModule:UnityEditor.Search:ASIAI0B' with importer (ScriptedImporter : UnityEditor.QuickSearchModule:UnityEditor.Search:ASIAI0B)
+Imported 'GUID: c94f13e05ef0a7a49bdd39f197f39e5e' -> (Import Result ID: '8e7c873aced9072abb7c3a1bcc5fa7f3') in 0.001 seconds [static and dynamic dependencies]. Details - ImportResultOutputID=7b939128b18ed70faac1a757acf9812f DependenciesID=91e47787ed91eed343d54a6166b11cd3 StaticDependenciesID=ed37eeee5e58c18ef76bbeb50cf76516 
+Number of updated asset objects reloaded before import = 0
+Number of asset objects unloaded after import = 0
+========================================================================
+Received Import Request.
+  Time of request: 2026-12-09T03:19:22.461068Z
+  Time since last request: 0.0002526 seconds.
+  importAddress: GUID: f6674c38820d12a49ac116d416521d85 - Path: Packages/com.unity.ide.visualstudio/Editor/Messaging/TcpClient.cs - Importer: ScriptedImporter/UnityEditor.QuickSearchModule:UnityEditor.Search:ASIAI0B
+Importing 'GUID: f6674c38820d12a49ac116d416521d85 - Path: Packages/com.unity.ide.visualstudio/Editor/Messaging/TcpClient.cs - Importer: ScriptedImporter/UnityEditor.QuickSearchModule:UnityEditor.Search:ASIAI0B' with importer (ScriptedImporter : UnityEditor.QuickSearchModule:UnityEditor.Search:ASIAI0B)
+Imported 'GUID: f6674c38820d12a49ac116d416521d85' -> (Import Result ID: '4787cc8ee64a23d8b4b3f02622def531') in 0.001 seconds [static and dynamic dependencies]. Details - ImportResultOutputID=1f9ccce64237ad5fa4b7f64a3ec3fc8f DependenciesID=73078191b10c95768b87072bd80c1a48 StaticDependenciesID=ac80db3cb52bcf367f6ee29853421987 
+Number of updated asset objects reloaded before import = 0
+Number of asset objects unloaded after import = 0
+========================================================================
+Received Import Request.
+  Time of request: 2026-12-09T03:19:22.4628756Z
+  Time since last request: 0.0004496 seconds.
+  importAddress: GUID: 1be5c96ff30e6ec40876f28fd9ab7e24 - Path: Packages/com.unity.ide.visualstudio/Editor/VisualStudioCodeInstallation.cs - Importer: ScriptedImporter/UnityEditor.QuickSearchModule:UnityEditor.Search:ASIAI0B
+Importing 'GUID: 1be5c96ff30e6ec40876f28fd9ab7e24 - Path: Packages/com.unity.ide.visualstudio/Editor/VisualStudioCodeInstallation.cs - Importer: ScriptedImporter/UnityEditor.QuickSearchModule:UnityEditor.Search:ASIAI0B' with importer (ScriptedImporter : UnityEditor.QuickSearchModule:UnityEditor.Search:ASIAI0B)
+Imported 'GUID: 1be5c96ff30e6ec40876f28fd9ab7e24' -> (Import Result ID: 'e287a7acce2f406c2015cce5ead3b996') in 0.001 seconds [static and dynamic dependencies]. Details - ImportResultOutputID=aabef6b10537366c907ef05e2537fb90 DependenciesID=bb921c4000f6868b4916f7cbb44e5c72 StaticDependenciesID=4068ad59519b921e8a3221d1d7e8e9de 
+Number of updated asset objects reloaded before import = 0
+Number of asset objects unloaded after import = 0
+========================================================================
+Received Import Request.
+  Time of request: 2026-12-09T03:19:22.4644845Z
+  Time since last request: 0.0002452 seconds.
+  importAddress: GUID: e6a135e3ea9cb46795d1b0e05ac3e1e5 - Path: Packages/com.unity.modules.jsonserialize/package.ModuleCompilationTrigger - Importer: ScriptedImporter/UnityEditor.QuickSearchModule:UnityEditor.Search:ASIAI0B
+Importing 'GUID: e6a135e3ea9cb46795d1b0e05ac3e1e5 - Path: Packages/com.unity.modules.jsonserialize/package.ModuleCompilationTrigger - Importer: ScriptedImporter/UnityEditor.QuickSearchModule:UnityEditor.Search:ASIAI0B' with importer (ScriptedImporter : UnityEditor.QuickSearchModule:UnityEditor.Search:ASIAI0B)
+Imported 'GUID: e6a135e3ea9cb46795d1b0e05ac3e1e5' -> (Import Result ID: 'cff9c00d17053629ab43c54a9415ef66') in 0.001 seconds [static and dynamic dependencies]. Details - ImportResultOutputID=cad66cdbf42a0d39e288d3a25c1c56e9 DependenciesID=e80b45e33260ed103a9733b95ec7d82b StaticDependenciesID=d99bba657fde8632fe079a9a1f22f8d3 
+Number of updated asset objects reloaded before import = 0
+Number of asset objects unloaded after import = 1
+========================================================================
+Received Import Request.
+  Time of request: 2026-12-09T03:19:22.4660137Z
+  Time since last request: 0.0002172 seconds.
+  importAddress: GUID: 957a5f2d2660a894d926660de2a9d577 - Path: Packages/com.unity.ide.visualstudio/Editor/ProcessRunner.cs - Importer: ScriptedImporter/UnityEditor.QuickSearchModule:UnityEditor.Search:ASIAI0B
+Importing 'GUID: 957a5f2d2660a894d926660de2a9d577 - Path: Packages/com.unity.ide.visualstudio/Editor/ProcessRunner.cs - Importer: ScriptedImporter/UnityEditor.QuickSearchModule:UnityEditor.Search:ASIAI0B' with importer (ScriptedImporter : UnityEditor.QuickSearchModule:UnityEditor.Search:ASIAI0B)
+Imported 'GUID: 957a5f2d2660a894d926660de2a9d577' -> (Import Result ID: '52e2186bd8b8dc44f18be48810ee9caf') in 0.001 seconds [static and dynamic dependencies]. Details - ImportResultOutputID=0860a57bee8fdf0a781bb6ef088d0765 DependenciesID=33b70015e98d1fc811e1a6c7f5f212f0 StaticDependenciesID=e437f89a0099a43f41694a0354453f72 
+Number of updated asset objects reloaded before import = 0
+Number of asset objects unloaded after import = 0
+========================================================================
+Received Import Request.
+  Time of request: 2026-12-09T03:19:22.4678478Z
+  Time since last request: 0.0003182 seconds.
+  importAddress: GUID: b93f844d45cfcc44fa2b0eed5c9ec6bb - Path: Packages/com.unity.ide.visualstudio/Editor/com.unity.ide.visualstudio.asmdef - Importer: ScriptedImporter/UnityEditor.QuickSearchModule:UnityEditor.Search:ASIAI0B
+Importing 'GUID: b93f844d45cfcc44fa2b0eed5c9ec6bb - Path: Packages/com.unity.ide.visualstudio/Editor/com.unity.ide.visualstudio.asmdef - Importer: ScriptedImporter/UnityEditor.QuickSearchModule:UnityEditor.Search:ASIAI0B' with importer (ScriptedImporter : UnityEditor.QuickSearchModule:UnityEditor.Search:ASIAI0B)
+Imported 'GUID: b93f844d45cfcc44fa2b0eed5c9ec6bb' -> (Import Result ID: '3f6129195b3ad7a937df024616729b1c') in 0.003 seconds [static and dynamic dependencies]. Details - ImportResultOutputID=742aa3c1faff8cc01c44069779ff5e72 DependenciesID=a43241a88e9ca4497a68ecb9d98eb4cc StaticDependenciesID=0e73354e6306cf9e32275927a649535b 
+Number of updated asset objects reloaded before import = 0
+Number of asset objects unloaded after import = 1
+========================================================================
+Received Import Request.
+  Time of request: 2026-12-09T03:19:22.4710637Z
+  Time since last request: 0.0002712 seconds.
+  importAddress: GUID: 7652904b1008e324fb7cfb952ea87656 - Path: Packages/com.unity.ide.visualstudio/Editor/ProjectGeneration/GUIDProvider.cs - Importer: ScriptedImporter/UnityEditor.QuickSearchModule:UnityEditor.Search:ASIAI0B
+Importing 'GUID: 7652904b1008e324fb7cfb952ea87656 - Path: Packages/com.unity.ide.visualstudio/Editor/ProjectGeneration/GUIDProvider.cs - Importer: ScriptedImporter/UnityEditor.QuickSearchModule:UnityEditor.Search:ASIAI0B' with importer (ScriptedImporter : UnityEditor.QuickSearchModule:UnityEditor.Search:ASIAI0B)
+Imported 'GUID: 7652904b1008e324fb7cfb952ea87656' -> (Import Result ID: '7eb1e60c0d3fba5442c4c8b494649b0e') in 0.001 seconds [static and dynamic dependencies]. Details - ImportResultOutputID=f32b009afaf07d93df43fa0d4996d281 DependenciesID=23f9be7777f02510fb55901d8f63aff4 StaticDependenciesID=61c30044949308906499ba5ff839ee02 
+Number of updated asset objects reloaded before import = 0
+Number of asset objects unloaded after import = 0
+========================================================================
+Received Import Request.
+  Time of request: 2026-12-09T03:19:22.4728753Z
+  Time since last request: 0.0002814 seconds.
+  importAddress: GUID: 57537f08f8e923f488e4aadabb831c9b - Path: Packages/com.unity.ide.visualstudio/Editor/ProjectGeneration/AssemblyNameProvider.cs - Importer: ScriptedImporter/UnityEditor.QuickSearchModule:UnityEditor.Search:ASIAI0B
+Importing 'GUID: 57537f08f8e923f488e4aadabb831c9b - Path: Packages/com.unity.ide.visualstudio/Editor/ProjectGeneration/AssemblyNameProvider.cs - Importer: ScriptedImporter/UnityEditor.QuickSearchModule:UnityEditor.Search:ASIAI0B' with importer (ScriptedImporter : UnityEditor.QuickSearchModule:UnityEditor.Search:ASIAI0B)
+Imported 'GUID: 57537f08f8e923f488e4aadabb831c9b' -> (Import Result ID: '63cbb0685e09a927678275e5b26dbe95') in 0.002 seconds [static and dynamic dependencies]. Details - ImportResultOutputID=6133446efc905863886a141cee91cfc9 DependenciesID=6ba786978cdfd74e2058d024859bf6ea StaticDependenciesID=2e04f804cfa74be9868fcf3c056300ca 
+Number of updated asset objects reloaded before import = 0
+Number of asset objects unloaded after import = 0
+========================================================================
+Received Prepare
+Couldn't register non-exiting asset root folder: 'Assets'
+AssetDatabase failed to register asset folder Assets
+AcceleratorClientConnectionCallback - disconnected - :0
+Unloading 0 Unused Serialized files (Serialized files now loaded: 0)
+Unloading 21 unused Assets / (20.0 KB). Loaded Objects now: 1178.
+Memory consumption went from 215.6 MB to 215.5 MB.
+Total: 8.747900 ms (FindLiveObjects: 0.379900 ms CreateObjectMapping: 0.038700 ms MarkObjects: 8.005600 ms  DeleteObjects: 0.029000 ms)
+
+Prepare: number of updated asset objects reloaded= 0
+Editor requested this worker to shutdown with reason: Editor is closing down
+AcceleratorClientConnectionCallback - disconnected - :0
+AssetImportWorker is now disconnected from the server
+Process exiting
+[ExitDontLaunchBugReporter] Exiting without the bug reporter. Application will exit with return code 0
