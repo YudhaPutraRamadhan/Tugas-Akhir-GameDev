@@ -1657,7 +1657,7 @@ MonoBehaviour:
 
     4. Jangan biarkan kendaraan antre terlalu lama (bar kesabaran habis = -1 Nyawa).
 
-    5. Hindari tabrakan! Bertahan hingga waktu shift habis dan capai target skor untuk MENANG.
+    5. Hindari tabrakan! Bertahan hingga waktu shift habis untuk MENANG dan cetak High Score.
 
     6. Tekan Esc kapan saja untuk Pause.'
   m_isRightToLeft: 0
