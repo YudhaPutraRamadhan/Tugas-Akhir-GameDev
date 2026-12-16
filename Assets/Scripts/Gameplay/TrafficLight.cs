@@ -1,4 +1,5 @@
 using System;
+using TrafficChaos.Core;
 using UnityEngine;
 using UnityEngine.InputSystem;
 
@@ -47,7 +48,7 @@ namespace TrafficChaos.Gameplay
 
         private void Update()
         {
-            if (Time.timeScale <= 0f)
+            if (Time.timeScale <= 0f || !GameManager.CanAcceptGameplayInput)
             {
                 return;
             }
