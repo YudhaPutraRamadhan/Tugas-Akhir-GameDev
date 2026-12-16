@@ -1,6 +1,6 @@
 # AGENTS.md
 
-Panduan regulasi proyek, ketentuan teknis, alur Git/GitHub, dan standar perilaku AI agent untuk repository **Traffic Chaos (`Tugas-Akhir-GameDev`)**.
+Panduan regulasi proyek, ketentuan teknis, alur Git/GitHub, dan standar perilaku AI agent untuk repository **WAYS (`Ways-game`)**.
 
 ---
 
@@ -43,7 +43,7 @@ Jika suatu klaim memerlukan verifikasi, katakan:
 
 ## 2. Ringkasan Proyek & Regulasi Akademik (UCP 3)
 
-- **Judul (Sementara):** Traffic Chaos (`2D Top-Down`, Single-Player, Real-Time, Simulasi / Micro-Management / Arcade).
+- **Judul Game:** WAYS (`2D Top-Down`, Single-Player, Real-Time, Simulasi / Micro-Management / Arcade).
 - **Tujuan:** Memenuhi tugas akhir / **UCP 3 mata kuliah Pengembangan Game** dengan kode yang bersih, modular, dan **mudah dijelaskan saat ujian interview**. Hindari *over-engineering* atau pola arsitektur rumit yang tidak memberi manfaat nyata.
 - **Target Build:** Windows Desktop (`.exe`) sesuai bagian Environment di `project.md` (Milestone 5 juga menyebut opsi WebGL—pastikan target build final dikonfirmasi sebelum optimasi platform).
 - **Checklist Kriteria Wajib UCP 3 (a–j):**
@@ -118,7 +118,7 @@ Assets/
 
 ## 6. Regulasi Git & GitHub Commit
 
-- **Repository:** `https://github.com/YudhaPutraRamadhan/Tugas-Akhir-GameDev.git`
+- **Repository:** `https://github.com/YudhaPutraRamadhan/Ways-game.git`
 - **Branch Utama:** `main`
 - **Workflow:** Agent **diperbolehkan dan bertanggung jawab** melakukan `git add`, `git commit`, dan `git push` langsung ke branch `main` untuk setiap perubahan file maupun penambahan/perubahan fitur yang terfokus (tidak perlu menunggu commit manual di GitHub Desktop). Agent tetap **dilarang** menjalankan `git reset --hard`, `git rebase`, atau force-push (`--force`) tanpa instruksi eksplisit dari user.
 
