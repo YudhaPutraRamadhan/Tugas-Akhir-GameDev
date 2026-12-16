@@ -13,13 +13,14 @@ namespace TrafficChaos.Core
         public string SceneName;
         public int Score;
         public int TargetScore;
+        public int MaxComboStreak;
         public bool IsWin;
         public bool IsNewHighScore;
         public string Reason;
     }
 
     /// <summary>
-    /// Mengatur alur permainan Rush Hour Shift: skor, target menang, timer, nyawa, pause, dan transisi ke GameOver.
+    /// Mengatur alur permainan: countdown, combo multiplier, fase Jam Sibuk, timer shift, nyawa, pause, dan hasil akhir.
     /// </summary>
     public class GameManager : MonoBehaviour
     {
@@ -30,6 +31,7 @@ namespace TrafficChaos.Core
         [SerializeField] private string _mapId = "ThreeWays";
         [SerializeField] private int _targetScore = 20;
         [SerializeField] private float _shiftDurationSeconds = 90f;
+        [SerializeField] private float _rushHourThresholdSeconds = 30f;
         [SerializeField] private int _maxLives = 3;
         [SerializeField] private int _countdownSeconds = 3;
 
@@ -46,14 +48,20 @@ namespace TrafficChaos.Core
         public float RemainingTime { get; private set; }
         public int Lives { get; private set; }
         public int MaxLives => _maxLives;
+        public int ComboStreak { get; private set; }
+        public int ComboMultiplier { get; private set; } = 1;
+        public int MaxComboStreak { get; private set; }
         public bool HasStarted { get; private set; }
+        public bool IsRushHour { get; private set; }
         public bool IsPaused { get; private set; }
         public bool IsGameEnded { get; private set; }
 
         public event Action OnStatsChanged;
         public event Action<bool> OnPauseStateChanged;
         public event Action OnGameplayStarted;
+        public event Action OnRushHourStarted;
         public event Action<string, Color> OnCountdownTick;
+        public event Action<string> OnAlertMessage;
 
         private Camera _mainCamera;
         private Vector3 _cameraOrigin;
@@ -63,9 +71,13 @@ namespace TrafficChaos.Core
         {
             Score = 0;
             Lives = _maxLives;
+            ComboStreak = 0;
+            ComboMultiplier = 1;
+            MaxComboStreak = 0;
             RemainingTime = _shiftDurationSeconds;
             HasStarted = _countdownSeconds <= 0;
             CanAcceptGameplayInput = HasStarted;
+            IsRushHour = false;
             IsPaused = false;
             IsGameEnded = false;
             Time.timeScale = 1f;
@@ -79,16 +91,18 @@ namespace TrafficChaos.Core
 
         private void OnEnable()
         {
-            DespawnZone.OnAnyVehicleScored += HandleVehicleScored;
+            DespawnZone.OnAnyVehicleExited += HandleVehicleExited;
             CarController.OnAnyVehicleCrashed += HandleVehicleCrashed;
             CarController.OnAnyVehiclePatienceExpired += HandleVehiclePatienceExpired;
+            CarController.OnAnyAmbulanceSpawned += HandleAmbulanceSpawned;
         }
 
         private void OnDisable()
         {
-            DespawnZone.OnAnyVehicleScored -= HandleVehicleScored;
+            DespawnZone.OnAnyVehicleExited -= HandleVehicleExited;
             CarController.OnAnyVehicleCrashed -= HandleVehicleCrashed;
             CarController.OnAnyVehiclePatienceExpired -= HandleVehiclePatienceExpired;
+            CarController.OnAnyAmbulanceSpawned -= HandleAmbulanceSpawned;
             CanAcceptGameplayInput = true;
             Time.timeScale = 1f;
         }
@@ -114,9 +128,9 @@ namespace TrafficChaos.Core
             WaitForSeconds stepDelay = new WaitForSeconds(0.9f);
             Color[] stepColors =
             {
-                new Color(0.96f, 0.34f, 0.30f, 1f), // 3: Merah-oranye
-                new Color(0.98f, 0.78f, 0.22f, 1f), // 2: Kuning
-                new Color(0.45f, 0.88f, 0.45f, 1f)  // 1: Hijau muda
+                new Color(0.96f, 0.34f, 0.30f, 1f),
+                new Color(0.98f, 0.78f, 0.22f, 1f),
+                new Color(0.45f, 0.88f, 0.45f, 1f)
             };
 
             for (int i = _countdownSeconds; i >= 1; i--)
@@ -156,12 +170,21 @@ namespace TrafficChaos.Core
             }
 
             RemainingTime -= Time.deltaTime;
+
+            if (!IsRushHour && RemainingTime <= _rushHourThresholdSeconds && RemainingTime > 0f)
+            {
+                IsRushHour = true;
+                Debug.Log("[GameManager] FASE JAM SIBUK (30 detik terakhir)! Spawn kendaraan dipercepat.");
+                OnRushHourStarted?.Invoke();
+                OnAlertMessage?.Invoke("JAM SIBUK! Laju kendaraan meningkat!");
+            }
+
             if (RemainingTime <= 0f)
             {
                 RemainingTime = 0f;
                 OnStatsChanged?.Invoke();
 
-                EndShift(true, $"Shift selesai! Kamu bertahan dan meloloskan {Score} kendaraan.");
+                EndShift(true, $"Shift selesai! Kamu bertahan dan meloloskan total skor {Score}.");
                 return;
             }
 
@@ -205,26 +228,77 @@ namespace TrafficChaos.Core
             SceneManager.LoadScene(MainMenuSceneName);
         }
 
-        private void HandleVehicleScored(int points)
+        private void HandleVehicleExited(CarController car)
         {
-            if (IsGameEnded)
+            if (IsGameEnded || car == null)
             {
                 return;
             }
 
-            Score += points;
+            ComboStreak++;
+            if (ComboStreak > MaxComboStreak)
+            {
+                MaxComboStreak = ComboStreak;
+            }
+
+            int previousMultiplier = ComboMultiplier;
+            ComboMultiplier = ComboStreak >= 10 ? 3 : (ComboStreak >= 5 ? 2 : 1);
+            if (ComboMultiplier > previousMultiplier)
+            {
+                Debug.Log($"[GameManager] COMBO NAIK menjadi x{ComboMultiplier} ({ComboStreak} beruntun)!");
+            }
+
+            int gainedScore = car.ScoreValue * ComboMultiplier;
+            Score += gainedScore;
+
+            if (car.IsPriorityAmbulance)
+            {
+                if (Lives < _maxLives)
+                {
+                    Lives++;
+                    Debug.Log($"[GameManager] Ambulans lolos! +{gainedScore} Skor & +1 Nyawa ({Lives}/{_maxLives}).");
+                    OnAlertMessage?.Invoke($"AMBULANS LOLOS! +{gainedScore} Skor & +1 Nyawa!");
+                }
+                else
+                {
+                    Debug.Log($"[GameManager] Ambulans lolos! +{gainedScore} Skor.");
+                    OnAlertMessage?.Invoke($"AMBULANS LOLOS! +{gainedScore} Skor!");
+                }
+            }
+
             OnStatsChanged?.Invoke();
+        }
+
+        private void HandleAmbulanceSpawned(CarController ambulance)
+        {
+            if (!IsGameEnded)
+            {
+                OnAlertMessage?.Invoke("AMBULANS PRIORITAS! Beri jalan segera!");
+            }
         }
 
         private void HandleVehicleCrashed(CarController car)
         {
             TriggerCameraShake();
+            ResetCombo();
             LoseLife("Tabrakan di persimpangan!");
         }
 
         private void HandleVehiclePatienceExpired(CarController car)
         {
+            ResetCombo();
             LoseLife("Kendaraan kehabisan kesabaran mengantre!");
+        }
+
+        private void ResetCombo()
+        {
+            if (ComboStreak > 0)
+            {
+                Debug.Log($"[GameManager] Combo {ComboStreak} (x{ComboMultiplier}) terputus!");
+            }
+
+            ComboStreak = 0;
+            ComboMultiplier = 1;
         }
 
         private void LoseLife(string cause)
@@ -267,12 +341,13 @@ namespace TrafficChaos.Core
                 SceneName = SceneManager.GetActiveScene().name,
                 Score = Score,
                 TargetScore = _targetScore,
+                MaxComboStreak = MaxComboStreak,
                 IsWin = isWin,
                 IsNewHighScore = isNewBest,
                 Reason = reason
             };
 
-            Debug.Log($"[GameManager] Shift berakhir | Menang: {isWin} | Skor: {Score} | Alasan: {reason}");
+            Debug.Log($"[GameManager] Shift berakhir | Menang: {isWin} | Skor: {Score} | MaxCombo: {MaxComboStreak} | Alasan: {reason}");
             SceneManager.LoadScene(GameOverSceneName);
         }
 
