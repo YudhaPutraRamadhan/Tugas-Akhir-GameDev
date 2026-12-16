@@ -10,6 +10,7 @@ namespace TrafficChaos.Gameplay
     public class DespawnZone : MonoBehaviour
     {
         public static event Action<int> OnAnyVehicleScored;
+        public static event Action<CarController> OnAnyVehicleExited;
 
         private void OnTriggerEnter2D(Collider2D other)
         {
@@ -19,8 +20,9 @@ namespace TrafficChaos.Gameplay
             }
 
             car.MarkExited();
-            Debug.Log($"[DespawnZone] {car.name} keluar di {name} (+{car.ScoreValue} Skor).");
+            Debug.Log($"[DespawnZone] {car.name} keluar di {name} (+{car.ScoreValue} Skor Dasar).");
             OnAnyVehicleScored?.Invoke(car.ScoreValue);
+            OnAnyVehicleExited?.Invoke(car);
             Destroy(car.gameObject);
         }
     }
