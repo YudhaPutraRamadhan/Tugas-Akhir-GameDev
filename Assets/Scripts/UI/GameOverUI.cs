@@ -49,7 +49,9 @@ namespace TrafficChaos.UI
 
             if (_scoreText != null)
             {
-                _scoreText.text = $"Skor Akhir: {result.Score}";
+                _scoreText.text = result.MaxComboStreak > 0
+                    ? $"Skor Akhir: {result.Score} | Max Combo: {result.MaxComboStreak}"
+                    : $"Skor Akhir: {result.Score}";
             }
 
             if (_highScoreText != null)
