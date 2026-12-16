@@ -98,7 +98,7 @@ namespace TrafficChaos.UI
 
             if (_scoreText != null)
             {
-                _scoreText.text = $"Skor: {_gameManager.Score} / {_gameManager.TargetScore}";
+                _scoreText.text = $"Skor: {_gameManager.Score}";
             }
 
             if (_timerText != null)
