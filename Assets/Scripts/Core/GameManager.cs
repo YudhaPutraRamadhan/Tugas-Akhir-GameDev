@@ -31,12 +31,14 @@ namespace TrafficChaos.Core
         [SerializeField] private int _targetScore = 20;
         [SerializeField] private float _shiftDurationSeconds = 90f;
         [SerializeField] private int _maxLives = 3;
+        [SerializeField] private int _countdownSeconds = 3;
 
         [Header("Camera Shake")]
         [SerializeField] private float _shakeDuration = 0.25f;
         [SerializeField] private float _shakeMagnitude = 0.14f;
 
         public static ShiftResultData LastResult { get; private set; }
+        public static bool CanAcceptGameplayInput { get; private set; } = true;
 
         public string MapId => _mapId;
         public int Score { get; private set; }
@@ -44,11 +46,14 @@ namespace TrafficChaos.Core
         public float RemainingTime { get; private set; }
         public int Lives { get; private set; }
         public int MaxLives => _maxLives;
+        public bool HasStarted { get; private set; }
         public bool IsPaused { get; private set; }
         public bool IsGameEnded { get; private set; }
 
         public event Action OnStatsChanged;
         public event Action<bool> OnPauseStateChanged;
+        public event Action OnGameplayStarted;
+        public event Action<string, Color> OnCountdownTick;
 
         private Camera _mainCamera;
         private Vector3 _cameraOrigin;
@@ -59,6 +64,8 @@ namespace TrafficChaos.Core
             Score = 0;
             Lives = _maxLives;
             RemainingTime = _shiftDurationSeconds;
+            HasStarted = _countdownSeconds <= 0;
+            CanAcceptGameplayInput = HasStarted;
             IsPaused = false;
             IsGameEnded = false;
             Time.timeScale = 1f;
@@ -82,18 +89,61 @@ namespace TrafficChaos.Core
             DespawnZone.OnAnyVehicleScored -= HandleVehicleScored;
             CarController.OnAnyVehicleCrashed -= HandleVehicleCrashed;
             CarController.OnAnyVehiclePatienceExpired -= HandleVehiclePatienceExpired;
+            CanAcceptGameplayInput = true;
             Time.timeScale = 1f;
         }
 
         private void Start()
         {
             AudioListener.volume = SaveManager.GetVolume();
-            Debug.Log($"[GameManager] Shift '{_mapId}' dimulai! Bertahan selama {_shiftDurationSeconds} detik.");
             OnStatsChanged?.Invoke();
+
+            if (!HasStarted)
+            {
+                StartCoroutine(CountdownRoutine());
+            }
+            else
+            {
+                Debug.Log($"[GameManager] Shift '{_mapId}' dimulai! Bertahan selama {_shiftDurationSeconds} detik.");
+                OnGameplayStarted?.Invoke();
+            }
+        }
+
+        private IEnumerator CountdownRoutine()
+        {
+            WaitForSeconds stepDelay = new WaitForSeconds(0.9f);
+            Color[] stepColors =
+            {
+                new Color(0.96f, 0.34f, 0.30f, 1f), // 3: Merah-oranye
+                new Color(0.98f, 0.78f, 0.22f, 1f), // 2: Kuning
+                new Color(0.45f, 0.88f, 0.45f, 1f)  // 1: Hijau muda
+            };
+
+            for (int i = _countdownSeconds; i >= 1; i--)
+            {
+                Color color = stepColors[Mathf.Clamp(_countdownSeconds - i, 0, stepColors.Length - 1)];
+                Debug.Log($"[GameManager] Countdown: {i}");
+                OnCountdownTick?.Invoke(i.ToString(), color);
+                yield return stepDelay;
+            }
+
+            HasStarted = true;
+            CanAcceptGameplayInput = true;
+            Debug.Log($"[GameManager] GO! Shift '{_mapId}' dimulai ({_shiftDurationSeconds} detik).");
+            OnCountdownTick?.Invoke("GO!", new Color(0.28f, 0.90f, 0.44f, 1f));
+            OnGameplayStarted?.Invoke();
+
+            yield return new WaitForSeconds(0.6f);
+            OnCountdownTick?.Invoke(string.Empty, Color.clear);
         }
 
         private void Update()
         {
+            if (!HasStarted)
+            {
+                return;
+            }
+
             Keyboard keyboard = Keyboard.current;
             if (keyboard != null && keyboard.escapeKey.wasPressedThisFrame && !IsGameEnded)
             {
@@ -120,12 +170,13 @@ namespace TrafficChaos.Core
 
         public void TogglePause()
         {
-            if (IsGameEnded)
+            if (!HasStarted || IsGameEnded)
             {
                 return;
             }
 
             IsPaused = !IsPaused;
+            CanAcceptGameplayInput = !IsPaused;
             Time.timeScale = IsPaused ? 0f : 1f;
             Debug.Log($"[GameManager] Game {(IsPaused ? "PAUSED" : "RESUMED")}.");
             OnPauseStateChanged?.Invoke(IsPaused);
@@ -201,6 +252,7 @@ namespace TrafficChaos.Core
             }
 
             IsGameEnded = true;
+            CanAcceptGameplayInput = false;
             Time.timeScale = 1f;
 
             bool isNewBest = SaveManager.TrySaveHighScore(_mapId, Score);
