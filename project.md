@@ -28,8 +28,8 @@ Pemain harus mengatur pergantian lampu merah dan hijau di waktu yang tepat agar:
 3. **Antrean & Kesabaran:** Kendaraan yang berhenti di lampu merah akan mengantre rapi di belakang kendaraan depannya. Jika menunggu terlalu lama, indikator kesabaran habis → kendaraan membunyikan klakson dan mengurangi nyawa/kesempatan.
 4. **Skor, Kondisi Menang & Kalah (*Rush Hour Shift*):**
    * Kendaraan melewati zona keluar dengan selamat → `+Skor`.
-   * **Menang (Shift Cleared):** Pemain berhasil bertahan hingga **timer shift habis** (misalnya 90 detik) **DAN** memenuhi **target minimum kendaraan selamat** pada map tersebut sebelum nyawa habis.
-   * **Kalah (Game Over):** Nyawa habis (akibat tabrakan antar kendaraan di persimpangan/bundaran atau terlalu banyak kendaraan kehabisan kesabaran), atau waktu shift habis sebelum target minimum tercapai.
+   * **Menang (Shift Cleared):** Pemain berhasil bertahan hingga **timer shift habis** (90 detik) dengan nyawa masih tersisa (`> 0`).
+   * **Kalah (Game Over):** Nyawa habis (`0`) akibat tabrakan antar kendaraan di persimpangan/bundaran atau terlalu banyak kendaraan kehabisan kesabaran mengantre.
 5. **Eskalasi Kesulitan:** Seiring berjalannya waktu shift, interval spawn kendaraan semakin cepat.
 
 ---
@@ -45,7 +45,7 @@ Pemain harus mengatur pergantian lampu merah dan hijau di waktu yang tepat agar:
 | **e. Physics** | Penggunaan `Rigidbody2D` dan `BoxCollider2D` untuk deteksi tabrakan/trigger (dan opsi pergerakan berbasis `linearVelocity`). |
 | **f. Audio** | BGM latar, SFX klik ganti lampu, SFX klakson saat macet, SFX skor bertambah, dan SFX tabrakan. |
 | **g. Coroutine** | Mengatur siklus spawn kendaraan (`WaitForSeconds`), penghitung waktu kesabaran/klakson, serta efek transisi/getar kamera saat tabrakan. |
-| **h. User Interface (UI)** | Main Menu (Pilih Map `Three-ways` / `Four-ways`, High Score per map, Slider Volume, Quit), Gameplay HUD (Skor/Target, Timer Shift, Nyawa, Pause Panel), dan Result/Game Over Screen (Status Menang/Kalah, Skor Akhir, High Score, Retry, Main Menu). |
+| **h. User Interface (UI)** | Main Menu (Pilih Map `Three-ways` / `Four-ways`, High Score & status Cleared per map, Slider Volume, Panel Cara Main, Quit), Gameplay HUD (Total Skor, Timer Shift, Nyawa, Pause Panel), dan Result/Game Over Screen (Status Menang/Kalah, Skor Akhir, High Score, Retry, Main Menu). |
 | **i. Scene Flow** | `MainMenu` (pilih map `Three-ways` / `Four-ways`) → `Gameplay_ThreeWays` / `Gameplay_FourWays` → `GameOver`. |
 | **j. Data Persistence** | Auto-Save & Auto-Load **High Score per map**, **status Map Cleared**, dan **Volume Audio** menggunakan `PlayerPrefs` (atau JSON) agar tetap tersimpan saat aplikasi ditutup dan dibuka kembali. |
 
@@ -75,7 +75,7 @@ Tugas-Akhir-GameDev/
 │   ├── Scenes/             # MainMenu.unity, Gameplay_ThreeWays.unity, Gameplay_FourWays.unity, GameOver.unity
 │   ├── Scripts/
 │   │   ├── Core/           # GameManager.cs, AudioManager.cs, SaveManager.cs
-│   │   ├── Gameplay/       # TrafficLight.cs, CarController.cs, CarSpawner.cs, DespawnZone.cs
+│   │   ├── Gameplay/       # TrafficLight.cs, StopZone.cs, TrafficRoute.cs, CarController.cs, CarSpawner.cs, DespawnZone.cs
 │   │   └── UI/             # MainMenuUI.cs, GameplayHUD.cs, GameOverUI.cs
 │   ├── Sprites/            # Aset 2D sederhana (jalan, mobil, lampu, ikon UI)
 │   └── InputSystem_Actions.inputactions
@@ -88,7 +88,9 @@ Tugas-Akhir-GameDev/
 ---
 
 ## 6. Rencana Arsitektur Script Utama
-* **`TrafficLight.cs`** — Menyimpan status lampu (Merah/Hijau), menerima input klik/keyboard, mengubah warna visual lampu, dan memicu SFX klik.
+* **`TrafficLight.cs`** — Menyimpan status lampu (Merah/Hijau), menerima input klik/keyboard, mengubah warna visual lampu, dan memicu event SFX klik.
+* **`StopZone.cs`** — Trigger garis henti sebelum persimpangan yang menghubungkan kendaraan ke `TrafficLight` pasangannya.
+* **`TrafficRoute.cs`** — Mengumpulkan daftar waypoint rute (lurus, belok pertigaan, putaran bundaran) dan tipe arah sein (`TurnIntent`).
 * **`CarController.cs`** — Mengatur pergerakan kendaraan mengikuti rute **Waypoint** (untuk belok pertigaan & putaran bundaran), deteksi lampu merah di zona stop, deteksi kendaraan di depan (antrean), deteksi tabrakan, dan Coroutine kesabaran/klakson.
 * **`CarSpawner.cs`** — Menjalankan Coroutine untuk `Instantiate` variasi prefab kendaraan dari titik-titik spawn tiap map dengan rute waypoint yang sesuai dan eskalasi kecepatan.
 * **`DespawnZone.cs`** — Trigger di ujung jalur keluar untuk menambah skor ke `GameManager` dan `Destroy` kendaraan.
@@ -116,30 +118,30 @@ Pembuatan Scene, Prefab, dan susunan GameObject di Unity dapat dilakukan menggun
 - [x] Membuat struktur folder di dalam `Assets/`.
 - [x] Membuat 4 Scene (`MainMenu`, `Gameplay_ThreeWays`, `Gameplay_FourWays`, `GameOver`) dan mendaftarkannya di Build Settings.
 - [x] Menyusun layout 2 map (`Three-ways` 3 lampu & `Four-ways` bundaran 2 lajur Barat–Timur + 1 lajur Utara–Selatan) beserta rute waypoint dan bangunan dekorasi.
-- [ ] Mengimplementasikan `TrafficLight.cs` (input klik/keyboard + perubahan warna Merah/Hijau).
-- [ ] Mengimplementasikan `CarController.cs` (gerak mengikuti waypoint, berhenti di lampu merah, antre di belakang mobil depan).
+- [x] Mengimplementasikan `TrafficLight.cs`, `StopZone.cs`, `TrafficRoute.cs` (input klik/keyboard + perubahan warna Merah/Hijau + rute waypoint).
+- [x] Mengimplementasikan `CarController.cs` (gerak mengikuti waypoint, berhenti di lampu merah, antre adaptif di belakang kendaraan depan).
 
 ### Milestone 2 — Spawner, Variasi Kendaraan, Tabrakan, Kesabaran & Skor
-- [ ] Mengimplementasikan `CarSpawner.cs` dengan `Coroutine` + `Instantiate` dari tiap titik spawn.
-- [ ] Membuat 3 variasi prefab kendaraan (**Motor** cepat, **Mobil** normal, **Truk** lambat) dengan ukuran dan kecepatan berbeda.
-- [ ] Mengimplementasikan `DespawnZone.cs` (`Trigger` → `+Skor` & `Destroy`).
-- [ ] Mengimplementasikan deteksi tabrakan antar kendaraan (`Collider2D`) dan sistem nyawa.
-- [ ] Menambahkan Coroutine kesabaran (indikator visual + penalti jika kendaraan terlalu lama menunggu).
+- [x] Mengimplementasikan `CarSpawner.cs` dengan `Coroutine` + `Instantiate` dari tiap titik spawn.
+- [x] Membuat 3 variasi prefab kendaraan (**Motor** cepat, **Mobil** normal, **Truk** lambat) dengan ukuran dan kecepatan berbeda.
+- [x] Mengimplementasikan `DespawnZone.cs` (`Trigger` → `+Skor` & `Destroy`).
+- [x] Mengimplementasikan deteksi tabrakan antar kendaraan (`Collider2D`) dan sistem nyawa.
+- [x] Menambahkan Coroutine kesabaran (indikator visual + klakson + penalti jika kendaraan terlalu lama menunggu) dan lampu sein.
 
 ### Milestone 3 — Game Loop, UI & Scene Flow
-- [ ] Mengimplementasikan `GameManager.cs` (skor, target menang, timer shift, nyawa, pause, win/game over).
-- [ ] Membuat Scene `MainMenu` (Judul, Play, High Score, Volume, Quit).
-- [ ] Membuat HUD di Scene `Gameplay_ThreeWays` & `Gameplay_FourWays` menggunakan Prefab `GameplayHUD` (Skor, Nyawa, Tombol Pause & Panel Pause).
-- [ ] Membuat Scene `GameOver` (Skor Akhir, High Score, Retry, Kembali ke Main Menu).
-- [ ] Mendaftarkan seluruh scene ke Build Profiles / Build Settings.
+- [x] Mengimplementasikan `GameManager.cs` (skor, timer shift, nyawa, pause, camera shake, win/game over).
+- [x] Membuat Scene `MainMenu` (Judul, Pilih Map, High Score, Slider Volume, Cara Main, Quit).
+- [x] Membuat HUD di Scene `Gameplay_ThreeWays` & `Gameplay_FourWays` menggunakan Prefab `GameplayHUD` (Skor, Waktu, Nyawa, Tombol Pause & Panel Pause).
+- [x] Membuat Scene `GameOver` (Status Menang/Kalah, Skor Akhir, High Score, Retry, Kembali ke Main Menu).
+- [x] Mendaftarkan seluruh scene ke Build Settings.
 
 ### Milestone 4 — Audio & Data Persistence
-- [ ] Mengimplementasikan `AudioManager.cs` (BGM + SFX lampu, klakson, skor, tabrakan).
-- [ ] Menghubungkan Slider Volume di UI ke `AudioManager`.
-- [ ] Mengimplementasikan `SaveManager.cs` untuk menyimpan & memuat `HighScore` dan `Volume`.
+- [x] Mengimplementasikan `AudioManager.cs` (BGM loop + SFX lampu, klakson, skor, tabrakan).
+- [x] Menghubungkan Slider Volume di UI ke `AudioManager`.
+- [x] Mengimplementasikan `SaveManager.cs` untuk Auto-Save/Auto-Load `HighScore`, status `Cleared`, dan `Volume`.
 
 ### Milestone 5 — Balancing, Verifikasi UCP 3 & Publish
-- [ ] Balancing kecepatan spawn, jarak antrean, dan durasi kesabaran.
-- [ ] Verifikasi seluruh checklist kriteria UCP 3 (poin 6a–6j).
-- [ ] Build & uji coba versi publish (`Windows Desktop (.exe)`).
+- [x] Balancing kecepatan spawn, kecepatan kendaraan + sensor 3-ray (`BUG-01`), geometri bundaran 2 lajur `FourWays` (`BUG-02`), dan total skor HUD (`BUG-03`).
+- [ ] Verifikasi menyeluruh seluruh checklist kriteria UCP 3 (poin 6a–6j) melalui *full playthrough* di Unity.
+- [ ] *(Ditunda hingga fitur tambahan selesai)* Build & uji coba versi publish (`Windows Desktop (.exe)`).
 - [ ] Persiapan ringkasan kode untuk ujian Interview.
