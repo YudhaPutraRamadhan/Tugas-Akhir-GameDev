@@ -1,7 +1,7 @@
-# Traffic Chaos — Dokumentasi Proyek (UCP 3 Pengembangan Game)
+# WAYS — Dokumentasi Proyek (UCP 3 Pengembangan Game)
 
 ## 1. Ringkasan Proyek
-* **Judul Game (Sementara):** Traffic Chaos
+* **Judul Game:** WAYS
 * **Genre:** Simulasi / Micro-Management / Arcade
 * **Dimensi & Perspektif:** 2D Top-Down
 * **Mode Permainan:** Single-Player, Real-Time
@@ -20,17 +20,18 @@ Pemain harus mengatur pergantian lampu merah dan hijau di waktu yang tepat agar:
 ---
 
 ## 2. Core Gameplay Loop
-1. **Spawn (3 Jenis Kendaraan):** Kendaraan muncul secara berkala dari tiap titik masuk dengan 3 tipe berbeda sesuai karakteristik dunia nyata:
+1. **Spawn (4 Jenis Kendaraan):** Kendaraan muncul secara berkala dari tiap titik masuk dengan 4 tipe berbeda:
    * **Motor:** Kecil dan cepat (lincah, cepat mendekati kendaraan di depannya).
    * **Mobil:** Ukuran dan kecepatan normal (standar lalu lintas).
    * **Truk:** Lebih besar dan lambat (membutuhkan waktu lebih lama untuk melintasi persimpangan/bundaran).
+   * **Ambulans Prioritas:** Muncul berkala dengan sirine merah-biru berkedip, cepat namun batas kesabaran singkat; meloloskannya memberi **+3 Skor dasar** dan memulihkan **+1 Nyawa** (jika berkurang).
 2. **Kontrol Lampu:** Pemain mengklik lampu lalu lintas (atau menekan tombol keyboard `1/2/3/4` atau `W/A/S/D`) untuk mengubah status lampu antara **Merah (Stop)** dan **Hijau (Jalan)**.
 3. **Antrean & Kesabaran:** Kendaraan yang berhenti di lampu merah akan mengantre rapi di belakang kendaraan depannya. Jika menunggu terlalu lama, indikator kesabaran habis → kendaraan membunyikan klakson dan mengurangi nyawa/kesempatan.
 4. **Skor, Kondisi Menang & Kalah (*Rush Hour Shift*):**
    * Kendaraan melewati zona keluar dengan selamat → `+Skor`.
    * **Menang (Shift Cleared):** Pemain berhasil bertahan hingga **timer shift habis** (90 detik) dengan nyawa masih tersisa (`> 0`).
    * **Kalah (Game Over):** Nyawa habis (`0`) akibat tabrakan antar kendaraan di persimpangan/bundaran atau terlalu banyak kendaraan kehabisan kesabaran mengantre.
-5. **Eskalasi Kesulitan:** Seiring berjalannya waktu shift, interval spawn kendaraan semakin cepat.
+5. **Combo & Fase Jam Sibuk (*Rush Hour*):** Kendaraan yang lolos beruntun tanpa tabrakan/marah menaikkan *Combo Multiplier* (`x1` → `x2` → `x3`), dan pada **30 detik terakhir** game memasuki fase **Jam Sibuk** dengan interval spawn lebih cepat.
 
 ---
 
@@ -59,7 +60,7 @@ Pemain harus mengatur pergantian lampu merah dan hijau di waktu yang tepat agar:
 * **IDE:** Visual Studio (`Tugas-Akhir.slnx`)
 * **OS Pengembangan:** Windows
 * **Version Control:** Git + GitHub (commit & push otomatis per fitur/perubahan oleh AI Agent sesuai aturan `AGENTS.md`, atau manual via GitHub Desktop jika diperlukan)
-* **Repository GitHub:** https://github.com/YudhaPutraRamadhan/Tugas-Akhir-GameDev.git
+* **Repository GitHub:** https://github.com/YudhaPutraRamadhan/Ways-game.git
 * **Target Publish:** Windows Desktop (`.exe`)
 
 ---
@@ -142,7 +143,7 @@ Pembuatan Scene, Prefab, dan susunan GameObject di Unity dapat dilakukan menggun
 
 ### Milestone 5 — Balancing, Verifikasi UCP 3 & Publish
 - [x] Balancing kecepatan spawn, kecepatan kendaraan + sensor 3-ray (`BUG-01`), geometri bundaran 2 lajur `FourWays` (`BUG-02`), dan total skor HUD (`BUG-03`).
-- [x] Menambahkan fitur **Start Countdown (`3, 2, 1, GO!`)** sebelum kendaraan di-spawn dan timer shift berjalan, serta membersihkan folder `Assets/Editor/`.
+- [x] Menambahkan fitur **Start Countdown (`3, 2, 1, GO!`)**, **Ambulans Prioritas** (sirine merah-biru + `+3 Skor` & `+1 Nyawa`), **Combo Multiplier (`x1–x3`)**, dan fase **Jam Sibuk (30 detik terakhir)**, serta rebranding ke **WAYS**.
 - [ ] Verifikasi menyeluruh seluruh checklist kriteria UCP 3 (poin 6a–6j) melalui *full playthrough* di Unity.
 - [ ] *(Ditunda hingga fitur tambahan selesai)* Build & uji coba versi publish (`Windows Desktop (.exe)`).
 - [ ] Persiapan ringkasan kode untuk ujian Interview.
