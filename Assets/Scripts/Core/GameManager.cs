@@ -88,7 +88,7 @@ namespace TrafficChaos.Core
         private void Start()
         {
             AudioListener.volume = SaveManager.GetVolume();
-            Debug.Log($"[GameManager] Shift '{_mapId}' dimulai! Target: {_targetScore} kendaraan dalam {_shiftDurationSeconds} detik.");
+            Debug.Log($"[GameManager] Shift '{_mapId}' dimulai! Bertahan selama {_shiftDurationSeconds} detik.");
             OnStatsChanged?.Invoke();
         }
 
@@ -111,14 +111,7 @@ namespace TrafficChaos.Core
                 RemainingTime = 0f;
                 OnStatsChanged?.Invoke();
 
-                if (Score >= _targetScore)
-                {
-                    EndShift(true, $"Shift selesai! Kamu meloloskan {Score}/{_targetScore} kendaraan.");
-                }
-                else
-                {
-                    EndShift(false, $"Waktu habis! Skor {Score} belum mencapai target {_targetScore}.");
-                }
+                EndShift(true, $"Shift selesai! Kamu bertahan dan meloloskan {Score} kendaraan.");
                 return;
             }
 
