@@ -1,3 +1,4 @@
+using System.Collections;
 using TMPro;
 using TrafficChaos.Core;
 using UnityEngine;
@@ -5,7 +6,7 @@ using UnityEngine;
 namespace TrafficChaos.UI
 {
     /// <summary>
-    /// Menampilkan HUD selama gameplay (Skor/Target, Sisa Waktu, Nyawa) dan mengontrol Panel Pause.
+    /// Menampilkan HUD selama gameplay (Skor, Combo, Jam Sibuk, Sisa Waktu, Nyawa, Countdown, Alert) dan Panel Pause.
     /// </summary>
     public class GameplayHUD : MonoBehaviour
     {
@@ -17,6 +18,12 @@ namespace TrafficChaos.UI
         [SerializeField] private TextMeshProUGUI _countdownText;
         [SerializeField] private GameObject _pausePanel;
 
+        private TextMeshProUGUI _comboText;
+        private TextMeshProUGUI _rushHourText;
+        private TextMeshProUGUI _alertText;
+        private Coroutine _rushHourBlinkCoroutine;
+        private Coroutine _alertCoroutine;
+
         private void Awake()
         {
             if (_gameManager == null)
@@ -24,7 +31,7 @@ namespace TrafficChaos.UI
                 _gameManager = FindAnyObjectByType<GameManager>();
             }
 
-            EnsureCountdownText();
+            EnsureDynamicTexts();
         }
 
         private void OnEnable()
@@ -39,16 +46,24 @@ namespace TrafficChaos.UI
                 _gameManager.OnStatsChanged += RefreshHUD;
                 _gameManager.OnPauseStateChanged += HandlePauseChanged;
                 _gameManager.OnCountdownTick += HandleCountdownTick;
+                _gameManager.OnRushHourStarted += HandleRushHourStarted;
+                _gameManager.OnAlertMessage += HandleAlertMessage;
             }
         }
 
         private void OnDisable()
         {
+            StopAllCoroutines();
+            _rushHourBlinkCoroutine = null;
+            _alertCoroutine = null;
+
             if (_gameManager != null)
             {
                 _gameManager.OnStatsChanged -= RefreshHUD;
                 _gameManager.OnPauseStateChanged -= HandlePauseChanged;
                 _gameManager.OnCountdownTick -= HandleCountdownTick;
+                _gameManager.OnRushHourStarted -= HandleRushHourStarted;
+                _gameManager.OnAlertMessage -= HandleAlertMessage;
             }
         }
 
@@ -118,6 +133,35 @@ namespace TrafficChaos.UI
             {
                 _livesText.text = $"Nyawa: {_gameManager.Lives} / {_gameManager.MaxLives}";
             }
+
+            UpdateComboText();
+        }
+
+        private void UpdateComboText()
+        {
+            if (_comboText == null || _gameManager == null)
+            {
+                return;
+            }
+
+            int mult = _gameManager.ComboMultiplier;
+            int streak = _gameManager.ComboStreak;
+
+            if (mult >= 3)
+            {
+                _comboText.text = $"COMBO x{mult} ({streak} beruntun!)";
+                _comboText.color = new Color(1f, 0.55f, 0.15f, 1f);
+            }
+            else if (mult == 2)
+            {
+                _comboText.text = $"Combo x{mult} ({streak} beruntun)";
+                _comboText.color = new Color(1f, 0.88f, 0.25f, 1f);
+            }
+            else
+            {
+                _comboText.text = streak > 0 ? $"Combo x1 ({streak}/5)" : "Combo: x1";
+                _comboText.color = new Color(0.85f, 0.90f, 0.95f, 0.9f);
+            }
         }
 
         private void HandlePauseChanged(bool isPaused)
@@ -144,42 +188,152 @@ namespace TrafficChaos.UI
             }
         }
 
-        private void EnsureCountdownText()
+        private void HandleRushHourStarted()
         {
-            if (_countdownText != null)
+            if (_rushHourText == null)
             {
-                _countdownText.gameObject.SetActive(false);
                 return;
             }
 
-            GameObject countdownObj = new GameObject("CountdownText");
-            countdownObj.transform.SetParent(transform, false);
+            _rushHourText.gameObject.SetActive(true);
+            if (_rushHourBlinkCoroutine != null)
+            {
+                StopCoroutine(_rushHourBlinkCoroutine);
+            }
+            _rushHourBlinkCoroutine = StartCoroutine(RushHourBlinkRoutine());
+        }
 
-            // Letakkan di urutan sebelum PausePanel agar tidak menutupi menu Pause jika muncul
+        private void HandleAlertMessage(string message)
+        {
+            if (_alertText == null || string.IsNullOrEmpty(message))
+            {
+                return;
+            }
+
+            if (_alertCoroutine != null)
+            {
+                StopCoroutine(_alertCoroutine);
+            }
+            _alertCoroutine = StartCoroutine(ShowAlertRoutine(message));
+        }
+
+        private IEnumerator RushHourBlinkRoutine()
+        {
+            WaitForSeconds blinkDelay = new WaitForSeconds(0.45f);
+            Color redTone = new Color(1f, 0.28f, 0.25f, 1f);
+            Color orangeTone = new Color(1f, 0.72f, 0.20f, 1f);
+            bool toggle = true;
+
+            while (true)
+            {
+                _rushHourText.color = toggle ? redTone : orangeTone;
+                toggle = !toggle;
+                yield return blinkDelay;
+            }
+        }
+
+        private IEnumerator ShowAlertRoutine(string message)
+        {
+            _alertText.text = message;
+            _alertText.gameObject.SetActive(true);
+            yield return new WaitForSeconds(2.6f);
+            _alertText.gameObject.SetActive(false);
+            _alertCoroutine = null;
+        }
+
+        private void EnsureDynamicTexts()
+        {
+            if (_countdownText == null)
+            {
+                _countdownText = CreateDynamicText(
+                    "CountdownText",
+                    anchor: new Vector2(0.5f, 0.5f),
+                    pivot: new Vector2(0.5f, 0.5f),
+                    anchoredPos: Vector2.zero,
+                    size: new Vector2(600f, 220f),
+                    fontSize: 160f,
+                    alignment: TextAlignmentOptions.Center,
+                    color: Color.white
+                );
+            }
+            _countdownText.gameObject.SetActive(false);
+
+            _comboText = CreateDynamicText(
+                "ComboText",
+                anchor: new Vector2(0f, 1f),
+                pivot: new Vector2(0f, 1f),
+                anchoredPos: new Vector2(40f, -96f),
+                size: new Vector2(440f, 44f),
+                fontSize: 26f,
+                alignment: TextAlignmentOptions.Left,
+                color: Color.white
+            );
+
+            _rushHourText = CreateDynamicText(
+                "RushHourText",
+                anchor: new Vector2(0.5f, 1f),
+                pivot: new Vector2(0.5f, 1f),
+                anchoredPos: new Vector2(0f, -96f),
+                size: new Vector2(560f, 44f),
+                fontSize: 28f,
+                alignment: TextAlignmentOptions.Center,
+                color: new Color(1f, 0.30f, 0.25f, 1f)
+            );
+            _rushHourText.text = "JAM SIBUK! (SPAWN LEBIH CEPAT)";
+            _rushHourText.gameObject.SetActive(false);
+
+            _alertText = CreateDynamicText(
+                "AlertText",
+                anchor: new Vector2(0.5f, 1f),
+                pivot: new Vector2(0.5f, 1f),
+                anchoredPos: new Vector2(0f, -142f),
+                size: new Vector2(780f, 44f),
+                fontSize: 26f,
+                alignment: TextAlignmentOptions.Center,
+                color: new Color(1f, 0.92f, 0.35f, 1f)
+            );
+            _alertText.gameObject.SetActive(false);
+        }
+
+        private TextMeshProUGUI CreateDynamicText(
+            string objName,
+            Vector2 anchor,
+            Vector2 pivot,
+            Vector2 anchoredPos,
+            Vector2 size,
+            float fontSize,
+            TextAlignmentOptions alignment,
+            Color color)
+        {
+            GameObject go = new GameObject(objName);
+            go.transform.SetParent(transform, false);
+
+            // Letakkan sebelum PausePanel agar tidak menutupi menu Pause
             if (_pausePanel != null)
             {
-                countdownObj.transform.SetSiblingIndex(_pausePanel.transform.GetSiblingIndex());
+                go.transform.SetSiblingIndex(_pausePanel.transform.GetSiblingIndex());
             }
 
-            _countdownText = countdownObj.AddComponent<TextMeshProUGUI>();
+            TextMeshProUGUI tmp = go.AddComponent<TextMeshProUGUI>();
             if (_scoreText != null && _scoreText.font != null)
             {
-                _countdownText.font = _scoreText.font;
+                tmp.font = _scoreText.font;
             }
 
-            _countdownText.fontSize = 160f;
-            _countdownText.fontStyle = FontStyles.Bold;
-            _countdownText.alignment = TextAlignmentOptions.Center;
-            _countdownText.raycastTarget = false;
+            tmp.fontSize = fontSize;
+            tmp.fontStyle = FontStyles.Bold;
+            tmp.alignment = alignment;
+            tmp.color = color;
+            tmp.raycastTarget = false;
 
-            RectTransform rt = _countdownText.rectTransform;
-            rt.anchorMin = new Vector2(0.5f, 0.5f);
-            rt.anchorMax = new Vector2(0.5f, 0.5f);
-            rt.pivot = new Vector2(0.5f, 0.5f);
-            rt.anchoredPosition = Vector2.zero;
-            rt.sizeDelta = new Vector2(600f, 220f);
+            RectTransform rt = tmp.rectTransform;
+            rt.anchorMin = anchor;
+            rt.anchorMax = anchor;
+            rt.pivot = pivot;
+            rt.anchoredPosition = anchoredPos;
+            rt.sizeDelta = size;
 
-            countdownObj.SetActive(false);
+            return tmp;
         }
     }
 }
