@@ -14,6 +14,7 @@ namespace TrafficChaos.UI
         [SerializeField] private TextMeshProUGUI _scoreText;
         [SerializeField] private TextMeshProUGUI _timerText;
         [SerializeField] private TextMeshProUGUI _livesText;
+        [SerializeField] private TextMeshProUGUI _countdownText;
         [SerializeField] private GameObject _pausePanel;
 
         private void Awake()
@@ -22,6 +23,8 @@ namespace TrafficChaos.UI
             {
                 _gameManager = FindAnyObjectByType<GameManager>();
             }
+
+            EnsureCountdownText();
         }
 
         private void OnEnable()
@@ -35,6 +38,7 @@ namespace TrafficChaos.UI
             {
                 _gameManager.OnStatsChanged += RefreshHUD;
                 _gameManager.OnPauseStateChanged += HandlePauseChanged;
+                _gameManager.OnCountdownTick += HandleCountdownTick;
             }
         }
 
@@ -44,6 +48,7 @@ namespace TrafficChaos.UI
             {
                 _gameManager.OnStatsChanged -= RefreshHUD;
                 _gameManager.OnPauseStateChanged -= HandlePauseChanged;
+                _gameManager.OnCountdownTick -= HandleCountdownTick;
             }
         }
 
@@ -121,6 +126,60 @@ namespace TrafficChaos.UI
             {
                 _pausePanel.SetActive(isPaused);
             }
+        }
+
+        private void HandleCountdownTick(string label, Color color)
+        {
+            if (_countdownText == null)
+            {
+                return;
+            }
+
+            bool hasLabel = !string.IsNullOrEmpty(label);
+            _countdownText.gameObject.SetActive(hasLabel);
+            if (hasLabel)
+            {
+                _countdownText.text = label;
+                _countdownText.color = color;
+            }
+        }
+
+        private void EnsureCountdownText()
+        {
+            if (_countdownText != null)
+            {
+                _countdownText.gameObject.SetActive(false);
+                return;
+            }
+
+            GameObject countdownObj = new GameObject("CountdownText");
+            countdownObj.transform.SetParent(transform, false);
+
+            // Letakkan di urutan sebelum PausePanel agar tidak menutupi menu Pause jika muncul
+            if (_pausePanel != null)
+            {
+                countdownObj.transform.SetSiblingIndex(_pausePanel.transform.GetSiblingIndex());
+            }
+
+            _countdownText = countdownObj.AddComponent<TextMeshProUGUI>();
+            if (_scoreText != null && _scoreText.font != null)
+            {
+                _countdownText.font = _scoreText.font;
+            }
+
+            _countdownText.fontSize = 160f;
+            _countdownText.fontStyle = FontStyles.Bold;
+            _countdownText.alignment = TextAlignmentOptions.Center;
+            _countdownText.raycastTarget = false;
+
+            RectTransform rt = _countdownText.rectTransform;
+            rt.anchorMin = new Vector2(0.5f, 0.5f);
+            rt.anchorMax = new Vector2(0.5f, 0.5f);
+            rt.pivot = new Vector2(0.5f, 0.5f);
+            rt.anchoredPosition = Vector2.zero;
+            rt.sizeDelta = new Vector2(600f, 220f);
+
+            countdownObj.SetActive(false);
         }
     }
 }
