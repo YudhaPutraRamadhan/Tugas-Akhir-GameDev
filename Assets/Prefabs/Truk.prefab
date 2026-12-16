@@ -650,13 +650,14 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::TrafficChaos.Gameplay.CarController
   _vehicleType: 2
-  _moveSpeed: 2.1
+  _moveSpeed: 2
   _turnSpeed: 12
   _waypointReachThreshold: 0.15
   _scoreValue: 1
   _maxPatienceSeconds: 15
   _honkThresholdRatio: 0.4
-  _frontSensorDistance: 0.95
+  _frontSensorDistance: 1
+  _safeStopDistance: 0.4
   _assignedRoute: {fileID: 0}
   _bodyRenderer: {fileID: 7586504523130581306}
   _patienceBarRoot: {fileID: 6449738712178664929}
