@@ -68,6 +68,7 @@ namespace TrafficChaos.Core
             CarController.OnAnyVehicleHonked += HandleVehicleHonked;
             CarController.OnAnyVehicleCrashed += HandleVehicleCrashed;
             CarController.OnAnyVehiclePatienceExpired += HandleVehiclePatienceExpired;
+            CarController.OnAnyAmbulanceSpawned += HandleAmbulanceSpawned;
             DespawnZone.OnAnyVehicleScored += HandleVehicleScored;
             _isSubscribed = true;
         }
@@ -83,6 +84,7 @@ namespace TrafficChaos.Core
             CarController.OnAnyVehicleHonked -= HandleVehicleHonked;
             CarController.OnAnyVehicleCrashed -= HandleVehicleCrashed;
             CarController.OnAnyVehiclePatienceExpired -= HandleVehiclePatienceExpired;
+            CarController.OnAnyAmbulanceSpawned -= HandleAmbulanceSpawned;
             DespawnZone.OnAnyVehicleScored -= HandleVehicleScored;
             _isSubscribed = false;
         }
@@ -153,6 +155,11 @@ namespace TrafficChaos.Core
         private void HandleVehicleScored(int points)
         {
             PlaySfx(_scoreClip);
+        }
+
+        private void HandleAmbulanceSpawned(CarController ambulance)
+        {
+            PlaySfx(_honkClip);
         }
     }
 }
