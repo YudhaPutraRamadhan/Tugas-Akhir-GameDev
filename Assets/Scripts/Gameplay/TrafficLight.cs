@@ -25,6 +25,7 @@ namespace TrafficChaos.Gameplay
         public bool IsGreen { get; private set; }
 
         public event Action<bool> OnStateChanged;
+        public static event Action<bool> OnAnyLightToggled;
 
         private void Awake()
         {
@@ -62,6 +63,11 @@ namespace TrafficChaos.Gameplay
             SetState(!IsGreen, notify: true);
         }
 
+        public void SetShortcutKey(Key key)
+        {
+            _shortcutKey = key;
+        }
+
         public void SetState(bool isGreen, bool notify = true)
         {
             IsGreen = isGreen;
@@ -72,7 +78,9 @@ namespace TrafficChaos.Gameplay
 
             if (notify)
             {
+                Debug.Log($"[TrafficLight] {name} -> {(IsGreen ? "HIJAU (Jalan)" : "MERAH (Stop)")}");
                 OnStateChanged?.Invoke(IsGreen);
+                OnAnyLightToggled?.Invoke(IsGreen);
             }
         }
 

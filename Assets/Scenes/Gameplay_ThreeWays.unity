@@ -408,6 +408,7 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 140207078}
+  - component: {fileID: 140207079}
   m_Layer: 0
   m_Name: Route_Right_Straight
   m_TagString: Untagged
@@ -432,6 +433,23 @@ Transform:
   - {fileID: 90497866}
   m_Father: {fileID: 1179879993}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &140207079
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 140207077}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 5530dc0321ceebf4c823437c3ebaf3b9, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::TrafficChaos.Gameplay.TrafficRoute
+  _turnIntent: 0
+  _gizmoColor: {r: 0.2, g: 0.85, b: 1, a: 0.8}
+  _waypoints:
+  - {fileID: 1029399866}
+  - {fileID: 90497866}
 --- !u!1 &144353981
 GameObject:
   m_ObjectHideFlags: 0
@@ -473,6 +491,7 @@ GameObject:
   m_Component:
   - component: {fileID: 156575958}
   - component: {fileID: 156575959}
+  - component: {fileID: 156575960}
   m_Layer: 0
   m_Name: TrafficLight_Left
   m_TagString: Untagged
@@ -543,6 +562,23 @@ BoxCollider2D:
   m_AutoTiling: 0
   m_Size: {x: 0.85, y: 0.85}
   m_EdgeRadius: 0
+--- !u!114 &156575960
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 156575957}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 5b0003604204e3e4680a2ff2d82ea8ec, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::TrafficChaos.Gameplay.TrafficLight
+  _bulbRenderer: {fileID: 647518401}
+  _startGreen: 0
+  _redColor: {r: 0.9, g: 0.22, b: 0.21, a: 1}
+  _greenColor: {r: 0.26, g: 0.63, b: 0.28, a: 1}
+  _shortcutKey: 41
 --- !u!1 &168667124
 GameObject:
   m_ObjectHideFlags: 0
@@ -830,6 +866,7 @@ GameObject:
   m_Component:
   - component: {fileID: 206712561}
   - component: {fileID: 206712562}
+  - component: {fileID: 206712563}
   m_Layer: 0
   m_Name: Despawn_Left
   m_TagString: Untagged
@@ -898,6 +935,18 @@ BoxCollider2D:
   m_AutoTiling: 0
   m_Size: {x: 1, y: 1.3}
   m_EdgeRadius: 0
+--- !u!114 &206712563
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 206712560}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: dd7a96559a8883841be0bbb51be61e54, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::TrafficChaos.Gameplay.DespawnZone
 --- !u!1 &229929618
 GameObject:
   m_ObjectHideFlags: 0
@@ -1218,6 +1267,7 @@ GameObject:
   m_Component:
   - component: {fileID: 312550471}
   - component: {fileID: 312550472}
+  - component: {fileID: 312550473}
   m_Layer: 0
   m_Name: StopZone_Right
   m_TagString: Untagged
@@ -1286,6 +1336,19 @@ BoxCollider2D:
   m_AutoTiling: 0
   m_Size: {x: 0.75, y: 1.1}
   m_EdgeRadius: 0
+--- !u!114 &312550473
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 312550470}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 23221e13a2ae4454dab8ad078da0345b, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::TrafficChaos.Gameplay.StopZone
+  _trafficLight: {fileID: 539283697}
 --- !u!1 &324718048
 GameObject:
   m_ObjectHideFlags: 0
@@ -1470,6 +1533,75 @@ SpriteRenderer:
   m_WasSpriteAssigned: 1
   m_SpriteSortPoint: 0
   m_BlendShapeWeights: []
+--- !u!1 &421957920
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 421957921}
+  - component: {fileID: 421957922}
+  m_Layer: 0
+  m_Name: CarSpawner
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &421957921
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 421957920}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 480681347}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &421957922
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 421957920}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: eab6e6513a4fb894a9ef54d04b4637bf, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::TrafficChaos.Gameplay.CarSpawner
+  _initialSpawnDelay: 0.8
+  _startSpawnInterval: 2.1
+  _minSpawnInterval: 0.9
+  _intervalDecreasePerMinute: 0.6
+  _spawnCheckSize: {x: 1.6, y: 0.7}
+  _vehiclePrefabs:
+  - {fileID: 4389974857830971856, guid: e94a00ccf54f1c1469772dc5f15f261d, type: 3}
+  - {fileID: 8981561399399861518, guid: 82741193b138a8549905fe30b7248819, type: 3}
+  - {fileID: 8301821956953150463, guid: fc7b5efd9e502d044ba2980cdcf34c5a, type: 3}
+  _spawnLanes:
+  - laneName: Left
+    spawnPoint: {fileID: 974497841}
+    routes:
+    - {fileID: 1288412107}
+    - {fileID: 642095844}
+  - laneName: Right
+    spawnPoint: {fileID: 430628509}
+    routes:
+    - {fileID: 140207079}
+    - {fileID: 1950416899}
+  - laneName: Bottom
+    spawnPoint: {fileID: 76694865}
+    routes:
+    - {fileID: 1817633519}
+    - {fileID: 1529137167}
 --- !u!1 &430628508
 GameObject:
   m_ObjectHideFlags: 0
@@ -1603,6 +1735,7 @@ GameObject:
   m_Component:
   - component: {fileID: 475527521}
   - component: {fileID: 475527522}
+  - component: {fileID: 475527523}
   m_Layer: 0
   m_Name: Despawn_Right
   m_TagString: Untagged
@@ -1671,6 +1804,18 @@ BoxCollider2D:
   m_AutoTiling: 0
   m_Size: {x: 1, y: 1.3}
   m_EdgeRadius: 0
+--- !u!114 &475527523
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 475527520}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: dd7a96559a8883841be0bbb51be61e54, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::TrafficChaos.Gameplay.DespawnZone
 --- !u!1 &480681346
 GameObject:
   m_ObjectHideFlags: 0
@@ -1707,6 +1852,7 @@ Transform:
   - {fileID: 28657289}
   - {fileID: 1183818393}
   - {fileID: 1179879993}
+  - {fileID: 421957921}
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &539283694
@@ -1719,6 +1865,7 @@ GameObject:
   m_Component:
   - component: {fileID: 539283695}
   - component: {fileID: 539283696}
+  - component: {fileID: 539283697}
   m_Layer: 0
   m_Name: TrafficLight_Right
   m_TagString: Untagged
@@ -1789,6 +1936,23 @@ BoxCollider2D:
   m_AutoTiling: 0
   m_Size: {x: 0.85, y: 0.85}
   m_EdgeRadius: 0
+--- !u!114 &539283697
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 539283694}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 5b0003604204e3e4680a2ff2d82ea8ec, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::TrafficChaos.Gameplay.TrafficLight
+  _bulbRenderer: {fileID: 1684250646}
+  _startGreen: 0
+  _redColor: {r: 0.9, g: 0.22, b: 0.21, a: 1}
+  _greenColor: {r: 0.26, g: 0.63, b: 0.28, a: 1}
+  _shortcutKey: 42
 --- !u!1 &578073022
 GameObject:
   m_ObjectHideFlags: 0
@@ -2167,6 +2331,7 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 642095843}
+  - component: {fileID: 642095844}
   m_Layer: 0
   m_Name: Route_Left_TurnBottom
   m_TagString: Untagged
@@ -2193,6 +2358,25 @@ Transform:
   - {fileID: 1952857064}
   m_Father: {fileID: 1179879993}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &642095844
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 642095842}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 5530dc0321ceebf4c823437c3ebaf3b9, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::TrafficChaos.Gameplay.TrafficRoute
+  _turnIntent: 2
+  _gizmoColor: {r: 0.2, g: 0.85, b: 1, a: 0.8}
+  _waypoints:
+  - {fileID: 1664695394}
+  - {fileID: 808330699}
+  - {fileID: 1455091850}
+  - {fileID: 1952857064}
 --- !u!1 &647518399
 GameObject:
   m_ObjectHideFlags: 0
@@ -2578,6 +2762,7 @@ GameObject:
   m_Component:
   - component: {fileID: 709952570}
   - component: {fileID: 709952571}
+  - component: {fileID: 709952572}
   m_Layer: 0
   m_Name: StopZone_Left
   m_TagString: Untagged
@@ -2646,6 +2831,19 @@ BoxCollider2D:
   m_AutoTiling: 0
   m_Size: {x: 0.75, y: 1.1}
   m_EdgeRadius: 0
+--- !u!114 &709952572
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 709952569}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 23221e13a2ae4454dab8ad078da0345b, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::TrafficChaos.Gameplay.StopZone
+  _trafficLight: {fileID: 156575960}
 --- !u!1 &711957952
 GameObject:
   m_ObjectHideFlags: 0
@@ -3030,6 +3228,7 @@ GameObject:
   m_Component:
   - component: {fileID: 824080426}
   - component: {fileID: 824080427}
+  - component: {fileID: 824080428}
   m_Layer: 0
   m_Name: Despawn_Bottom
   m_TagString: Untagged
@@ -3098,6 +3297,18 @@ BoxCollider2D:
   m_AutoTiling: 0
   m_Size: {x: 1.3, y: 1}
   m_EdgeRadius: 0
+--- !u!114 &824080428
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 824080425}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: dd7a96559a8883841be0bbb51be61e54, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::TrafficChaos.Gameplay.DespawnZone
 --- !u!1 &911169485
 GameObject:
   m_ObjectHideFlags: 0
@@ -4316,6 +4527,7 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 1288412106}
+  - component: {fileID: 1288412107}
   m_Layer: 0
   m_Name: Route_Left_Straight
   m_TagString: Untagged
@@ -4340,6 +4552,23 @@ Transform:
   - {fileID: 670701596}
   m_Father: {fileID: 1179879993}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &1288412107
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1288412105}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 5530dc0321ceebf4c823437c3ebaf3b9, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::TrafficChaos.Gameplay.TrafficRoute
+  _turnIntent: 0
+  _gizmoColor: {r: 0.2, g: 0.85, b: 1, a: 0.8}
+  _waypoints:
+  - {fileID: 1715173724}
+  - {fileID: 670701596}
 --- !u!1 &1338584675
 GameObject:
   m_ObjectHideFlags: 0
@@ -4350,6 +4579,7 @@ GameObject:
   m_Component:
   - component: {fileID: 1338584676}
   - component: {fileID: 1338584677}
+  - component: {fileID: 1338584678}
   m_Layer: 0
   m_Name: TrafficLight_Bottom
   m_TagString: Untagged
@@ -4420,6 +4650,23 @@ BoxCollider2D:
   m_AutoTiling: 0
   m_Size: {x: 0.85, y: 0.85}
   m_EdgeRadius: 0
+--- !u!114 &1338584678
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1338584675}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 5b0003604204e3e4680a2ff2d82ea8ec, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::TrafficChaos.Gameplay.TrafficLight
+  _bulbRenderer: {fileID: 387656493}
+  _startGreen: 0
+  _redColor: {r: 0.9, g: 0.22, b: 0.21, a: 1}
+  _greenColor: {r: 0.26, g: 0.63, b: 0.28, a: 1}
+  _shortcutKey: 43
 --- !u!1 &1368073413
 GameObject:
   m_ObjectHideFlags: 0
@@ -4430,6 +4677,7 @@ GameObject:
   m_Component:
   - component: {fileID: 1368073414}
   - component: {fileID: 1368073415}
+  - component: {fileID: 1368073416}
   m_Layer: 0
   m_Name: StopZone_Bottom
   m_TagString: Untagged
@@ -4498,6 +4746,19 @@ BoxCollider2D:
   m_AutoTiling: 0
   m_Size: {x: 1.1, y: 0.75}
   m_EdgeRadius: 0
+--- !u!114 &1368073416
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1368073413}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 23221e13a2ae4454dab8ad078da0345b, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::TrafficChaos.Gameplay.StopZone
+  _trafficLight: {fileID: 1338584678}
 --- !u!1 &1386521210
 GameObject:
   m_ObjectHideFlags: 0
@@ -4998,6 +5259,7 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 1529137166}
+  - component: {fileID: 1529137167}
   m_Layer: 0
   m_Name: Route_Bottom_TurnRight
   m_TagString: Untagged
@@ -5024,6 +5286,25 @@ Transform:
   - {fileID: 1966640955}
   m_Father: {fileID: 1179879993}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &1529137167
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1529137165}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 5530dc0321ceebf4c823437c3ebaf3b9, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::TrafficChaos.Gameplay.TrafficRoute
+  _turnIntent: 2
+  _gizmoColor: {r: 0.2, g: 0.85, b: 1, a: 0.8}
+  _waypoints:
+  - {fileID: 1783941923}
+  - {fileID: 1119224956}
+  - {fileID: 1124758393}
+  - {fileID: 1966640955}
 --- !u!1 &1565825703
 GameObject:
   m_ObjectHideFlags: 0
@@ -5737,6 +6018,7 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 1817633518}
+  - component: {fileID: 1817633519}
   m_Layer: 0
   m_Name: Route_Bottom_TurnLeft
   m_TagString: Untagged
@@ -5763,6 +6045,25 @@ Transform:
   - {fileID: 1260777891}
   m_Father: {fileID: 1179879993}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &1817633519
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1817633517}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 5530dc0321ceebf4c823437c3ebaf3b9, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::TrafficChaos.Gameplay.TrafficRoute
+  _turnIntent: 1
+  _gizmoColor: {r: 0.2, g: 0.85, b: 1, a: 0.8}
+  _waypoints:
+  - {fileID: 144353982}
+  - {fileID: 1963159729}
+  - {fileID: 960672098}
+  - {fileID: 1260777891}
 --- !u!1 &1821455431
 GameObject:
   m_ObjectHideFlags: 0
@@ -5987,6 +6288,7 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 1950416898}
+  - component: {fileID: 1950416899}
   m_Layer: 0
   m_Name: Route_Right_TurnBottom
   m_TagString: Untagged
@@ -6013,6 +6315,25 @@ Transform:
   - {fileID: 1077125056}
   m_Father: {fileID: 1179879993}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &1950416899
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1950416897}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 5530dc0321ceebf4c823437c3ebaf3b9, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::TrafficChaos.Gameplay.TrafficRoute
+  _turnIntent: 1
+  _gizmoColor: {r: 0.2, g: 0.85, b: 1, a: 0.8}
+  _waypoints:
+  - {fileID: 684960964}
+  - {fileID: 1934195150}
+  - {fileID: 777777658}
+  - {fileID: 1077125056}
 --- !u!1 &1952857063
 GameObject:
   m_ObjectHideFlags: 0

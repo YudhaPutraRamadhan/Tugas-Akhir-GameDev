@@ -1,3 +1,5 @@
+using System;
+using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
 
@@ -11,7 +13,7 @@ namespace TrafficChaos.Gameplay
     }
 
     /// <summary>
-    /// Mengendalikan pergerakan kendaraan mengikuti waypoint, berhenti di lampu merah, dan menjaga jarak antrean.
+    /// Mengendalikan pergerakan kendaraan (Motor, Mobil, Truk), antrean, timer kesabaran, lampu sein, dan tabrakan.
     /// </summary>
     [RequireComponent(typeof(Rigidbody2D), typeof(BoxCollider2D))]
     public class CarController : MonoBehaviour
@@ -21,23 +23,48 @@ namespace TrafficChaos.Gameplay
         [SerializeField] private float _moveSpeed = 3.5f;
         [SerializeField] private float _turnSpeed = 12f;
         [SerializeField] private float _waypointReachThreshold = 0.15f;
+        [SerializeField] private int _scoreValue = 1;
+
+        [Header("Patience Settings")]
+        [SerializeField] private float _maxPatienceSeconds = 12f;
+        [SerializeField] [Range(0.1f, 0.9f)] private float _honkThresholdRatio = 0.40f;
 
         [Header("Queue & Stop Detection")]
         [SerializeField] private float _frontSensorDistance = 0.85f;
-        [SerializeField] private float _sensorWidth = 0.35f;
         [SerializeField] private TrafficRoute _assignedRoute;
+
+        [Header("Visual References")]
+        [SerializeField] private SpriteRenderer _bodyRenderer;
+        [SerializeField] private GameObject _patienceBarRoot;
+        [SerializeField] private Transform _patienceFillTransform;
+        [SerializeField] private SpriteRenderer _patienceFillRenderer;
+        [SerializeField] private SpriteRenderer _leftSignalRenderer;
+        [SerializeField] private SpriteRenderer _rightSignalRenderer;
+
+        public static event Action<CarController> OnAnyVehicleCrashed;
+        public static event Action<CarController> OnAnyVehicleHonked;
+        public static event Action<CarController> OnAnyVehiclePatienceExpired;
 
         private Rigidbody2D _rb;
         private BoxCollider2D _bodyCollider;
-        private ContactFilter2D _vehicleFilter;
-        private readonly RaycastHit2D[] _hitBuffer = new RaycastHit2D[4];
 
         private IReadOnlyList<Transform> _waypoints;
         private int _currentWaypointIndex;
         private StopZone _activeStopZone;
         private bool _isStopped;
+        private bool _isDisposed;
+
+        private float _remainingPatience;
+        private bool _hasHonked;
+        private Color _defaultBodyColor = Color.white;
+        private TurnIntent _turnIntent = TurnIntent.Straight;
+
+        private Coroutine _patienceCoroutine;
+        private Coroutine _signalCoroutine;
 
         public VehicleType Type => _vehicleType;
+        public int ScoreValue => _scoreValue;
+        public bool IsDisposed => _isDisposed;
         public bool IsWaitingAtStopOrQueue => _isStopped;
 
         private void Awake()
@@ -48,16 +75,35 @@ namespace TrafficChaos.Gameplay
             _rb.gravityScale = 0f;
             _rb.freezeRotation = true;
 
-            // Hanya deteksi collider non-trigger agar sensor antrean mengabaikan StopZone/TrafficLight
-            _vehicleFilter = new ContactFilter2D
+            if (_bodyRenderer != null)
             {
-                useTriggers = false
-            };
+                _defaultBodyColor = _bodyRenderer.color;
+            }
+
+            _remainingPatience = _maxPatienceSeconds;
+            UpdatePatienceVisual(showBar: false);
+            SetSignalsVisible(false, false);
 
             if (_assignedRoute != null)
             {
                 AssignRoute(_assignedRoute);
             }
+        }
+
+        private void Start()
+        {
+            _patienceCoroutine = StartCoroutine(PatienceRoutine());
+            if (_turnIntent != TurnIntent.Straight)
+            {
+                _signalCoroutine = StartCoroutine(TurnSignalBlinkRoutine());
+            }
+        }
+
+        private void OnDisable()
+        {
+            StopAllCoroutines();
+            _patienceCoroutine = null;
+            _signalCoroutine = null;
         }
 
         public void AssignRoute(TrafficRoute route)
@@ -66,6 +112,7 @@ namespace TrafficChaos.Gameplay
             if (route == null)
             {
                 _waypoints = null;
+                _turnIntent = TurnIntent.Straight;
                 return;
             }
 
@@ -76,10 +123,28 @@ namespace TrafficChaos.Gameplay
 
             _waypoints = route.Waypoints;
             _currentWaypointIndex = 0;
+            _turnIntent = route.Intent;
+        }
+
+        public void MarkExited()
+        {
+            _isDisposed = true;
+            _isStopped = false;
+            _rb.linearVelocity = Vector2.zero;
+            if (_bodyCollider != null)
+            {
+                _bodyCollider.enabled = false;
+            }
         }
 
         private void FixedUpdate()
         {
+            if (_isDisposed)
+            {
+                _rb.linearVelocity = Vector2.zero;
+                return;
+            }
+
             if (ShouldStopForRedLight() || IsVehicleAhead())
             {
                 _isStopped = true;
@@ -135,42 +200,192 @@ namespace TrafficChaos.Gameplay
             float halfLength = (_bodyCollider.size.x * Mathf.Abs(transform.localScale.x)) * 0.5f;
             Vector2 forward = transform.right;
             Vector2 sensorOrigin = _rb.position + forward * (halfLength + 0.05f);
-            Vector2 boxSize = new Vector2(0.08f, _sensorWidth);
 
-            int hitCount = Physics2D.BoxCast(
-                sensorOrigin,
-                boxSize,
-                _rb.rotation,
-                forward,
-                _vehicleFilter,
-                _hitBuffer,
-                _frontSensorDistance
-            );
-
-            for (int i = 0; i < hitCount; i++)
+            RaycastHit2D[] hits = Physics2D.RaycastAll(sensorOrigin, forward, _frontSensorDistance);
+            foreach (RaycastHit2D hit in hits)
             {
-                Collider2D hitCollider = _hitBuffer[i].collider;
-                if (hitCollider == null || hitCollider == _bodyCollider)
+                if (hit.collider == null || hit.collider == _bodyCollider || hit.collider.isTrigger)
                 {
                     continue;
                 }
 
-                if (hitCollider.TryGetComponent<CarController>(out CarController otherCar))
+                CarController otherCar = hit.collider.GetComponent<CarController>();
+                // Hanya antre di belakang kendaraan yang searah (hindari berhenti karena mobil berlawanan arah)
+                if (otherCar != null && Vector2.Dot(forward, otherCar.transform.right) > 0.35f)
                 {
-                    // Hanya antre di belakang kendaraan yang searah (hindari berhenti karena mobil berlawanan arah)
-                    if (Vector2.Dot(forward, otherCar.transform.right) > 0.35f)
-                    {
-                        return true;
-                    }
+                    return true;
                 }
             }
 
             return false;
         }
 
+        private IEnumerator PatienceRoutine()
+        {
+            while (!_isDisposed)
+            {
+                if (_isStopped)
+                {
+                    _remainingPatience -= Time.deltaTime;
+                    float ratio = Mathf.Clamp01(_remainingPatience / _maxPatienceSeconds);
+                    UpdatePatienceVisual(showBar: ratio < 0.98f);
+
+                    if (!_hasHonked && ratio <= _honkThresholdRatio)
+                    {
+                        _hasHonked = true;
+                        Debug.Log($"[CarController] {name} membunyikan klakson (kesabaran tersisa {Mathf.RoundToInt(ratio * 100)}%).");
+                        OnAnyVehicleHonked?.Invoke(this);
+                    }
+
+                    if (_remainingPatience <= 0f)
+                    {
+                        _isDisposed = true;
+                        _rb.linearVelocity = Vector2.zero;
+                        if (_bodyCollider != null)
+                        {
+                            _bodyCollider.enabled = false;
+                        }
+
+                        Debug.LogWarning($"[CarController] {name} kehabisan kesabaran! (-1 Nyawa)");
+                        OnAnyVehiclePatienceExpired?.Invoke(this);
+                        yield return FlashAndDestroyRoutine();
+                        yield break;
+                    }
+                }
+
+                yield return null;
+            }
+        }
+
+        private IEnumerator TurnSignalBlinkRoutine()
+        {
+            WaitForSeconds blinkDelay = new WaitForSeconds(0.35f);
+            bool isOn = false;
+
+            // Matikan lampu sein setelah kendaraan menuju waypoint keluar terakhir
+            while (!_isDisposed && _waypoints != null && _currentWaypointIndex < _waypoints.Count - 1)
+            {
+                isOn = !isOn;
+                SetSignalsVisible(
+                    _turnIntent == TurnIntent.Left && isOn,
+                    _turnIntent == TurnIntent.Right && isOn
+                );
+                yield return blinkDelay;
+            }
+
+            SetSignalsVisible(false, false);
+        }
+
+        private IEnumerator FlashAndDestroyRoutine()
+        {
+            WaitForSeconds flashInterval = new WaitForSeconds(0.1f);
+            for (int i = 0; i < 4; i++)
+            {
+                if (_bodyRenderer != null)
+                {
+                    _bodyRenderer.color = (i % 2 == 0) ? Color.red : _defaultBodyColor;
+                }
+                yield return flashInterval;
+            }
+
+            Destroy(gameObject);
+        }
+
+        private void UpdatePatienceVisual(bool showBar)
+        {
+            if (_patienceBarRoot != null)
+            {
+                _patienceBarRoot.SetActive(showBar);
+            }
+
+            if (!showBar || _patienceFillTransform == null)
+            {
+                return;
+            }
+
+            float ratio = Mathf.Clamp01(_remainingPatience / _maxPatienceSeconds);
+            Vector3 scale = _patienceFillTransform.localScale;
+            scale.x = ratio;
+            _patienceFillTransform.localScale = scale;
+
+            if (_patienceFillRenderer != null)
+            {
+                if (ratio > 0.5f)
+                {
+                    _patienceFillRenderer.color = new Color(0.26f, 0.78f, 0.34f, 1f);
+                }
+                else if (ratio > 0.25f)
+                {
+                    _patienceFillRenderer.color = new Color(0.98f, 0.76f, 0.18f, 1f);
+                }
+                else
+                {
+                    _patienceFillRenderer.color = new Color(0.92f, 0.24f, 0.22f, 1f);
+                }
+            }
+        }
+
+        private void SetSignalsVisible(bool leftOn, bool rightOn)
+        {
+            if (_leftSignalRenderer != null)
+            {
+                _leftSignalRenderer.enabled = leftOn;
+            }
+
+            if (_rightSignalRenderer != null)
+            {
+                _rightSignalRenderer.enabled = rightOn;
+            }
+        }
+
+        private void HandleCrash()
+        {
+            if (_isDisposed)
+            {
+                return;
+            }
+
+            _isDisposed = true;
+            _isStopped = false;
+            _rb.linearVelocity = Vector2.zero;
+
+            if (_bodyCollider != null)
+            {
+                _bodyCollider.enabled = false;
+            }
+
+            if (_patienceCoroutine != null) StopCoroutine(_patienceCoroutine);
+            if (_signalCoroutine != null) StopCoroutine(_signalCoroutine);
+            SetSignalsVisible(false, false);
+
+            StartCoroutine(FlashAndDestroyRoutine());
+        }
+
+        private void OnCollisionEnter2D(Collision2D collision)
+        {
+            if (_isDisposed)
+            {
+                return;
+            }
+
+            CarController otherCar = collision.collider.GetComponent<CarController>();
+            if (otherCar == null || otherCar.IsDisposed)
+            {
+                return;
+            }
+
+            Debug.LogWarning($"[CarController] TABRAKAN! {name} menabrak {otherCar.name}!");
+
+            // Tandai kedua kendaraan crash lebih dulu agar OnCollisionEnter2D pasangan tidak memicu event kedua kali
+            HandleCrash();
+            otherCar.HandleCrash();
+            OnAnyVehicleCrashed?.Invoke(this);
+        }
+
         private void OnTriggerEnter2D(Collider2D other)
         {
-            if (other.TryGetComponent<StopZone>(out StopZone stopZone))
+            StopZone stopZone = other.GetComponent<StopZone>();
+            if (stopZone != null)
             {
                 _activeStopZone = stopZone;
             }
@@ -178,7 +393,8 @@ namespace TrafficChaos.Gameplay
 
         private void OnTriggerExit2D(Collider2D other)
         {
-            if (_activeStopZone != null && other.TryGetComponent<StopZone>(out StopZone stopZone) && stopZone == _activeStopZone)
+            StopZone stopZone = other.GetComponent<StopZone>();
+            if (_activeStopZone != null && stopZone == _activeStopZone)
             {
                 _activeStopZone = null;
             }
