@@ -1,6 +1,7 @@
 using System;
 using System.Collections;
 using System.Collections.Generic;
+using TrafficChaos.Core;
 using UnityEngine;
 using Random = UnityEngine.Random;
 
@@ -20,6 +21,7 @@ namespace TrafficChaos.Gameplay
     public class CarSpawner : MonoBehaviour
     {
         [Header("Spawn Timing")]
+        [SerializeField] private bool _waitForGameManagerStart = true;
         [SerializeField] private float _initialSpawnDelay = 0.8f;
         [SerializeField] private float _startSpawnInterval = 2.0f;
         [SerializeField] private float _minSpawnInterval = 0.85f;
@@ -33,16 +35,34 @@ namespace TrafficChaos.Gameplay
         [SerializeField] private List<SpawnLane> _spawnLanes = new List<SpawnLane>();
 
         private Coroutine _spawnCoroutine;
+        private GameManager _linkedGameManager;
         private float _elapsedPlayTime;
         private bool _isSpawningActive = true;
 
         private void Start()
         {
+            if (_waitForGameManagerStart)
+            {
+                _linkedGameManager = FindAnyObjectByType<GameManager>();
+                if (_linkedGameManager != null && !_linkedGameManager.HasStarted)
+                {
+                    _linkedGameManager.OnGameplayStarted += StartSpawning;
+                    Debug.Log($"[CarSpawner] {name} menunggu countdown selesai...");
+                    return;
+                }
+            }
+
             StartSpawning();
         }
 
         private void OnDisable()
         {
+            if (_linkedGameManager != null)
+            {
+                _linkedGameManager.OnGameplayStarted -= StartSpawning;
+                _linkedGameManager = null;
+            }
+
             StopSpawning();
         }
 
