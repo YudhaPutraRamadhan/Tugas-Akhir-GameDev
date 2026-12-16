@@ -13,14 +13,14 @@ namespace TrafficChaos.Gameplay
     }
 
     /// <summary>
-    /// Mengendalikan pergerakan kendaraan (Motor, Mobil, Truk), antrean, timer kesabaran, lampu sein, dan tabrakan.
+    /// Mengendalikan pergerakan kendaraan (Motor, Mobil, Truk), antrean adaptif, timer kesabaran, lampu sein, dan tabrakan.
     /// </summary>
     [RequireComponent(typeof(Rigidbody2D), typeof(BoxCollider2D))]
     public class CarController : MonoBehaviour
     {
         [Header("Vehicle Settings")]
         [SerializeField] private VehicleType _vehicleType = VehicleType.Car;
-        [SerializeField] private float _moveSpeed = 3.5f;
+        [SerializeField] private float _moveSpeed = 3.3f;
         [SerializeField] private float _turnSpeed = 12f;
         [SerializeField] private float _waypointReachThreshold = 0.15f;
         [SerializeField] private int _scoreValue = 1;
@@ -30,7 +30,8 @@ namespace TrafficChaos.Gameplay
         [SerializeField] [Range(0.1f, 0.9f)] private float _honkThresholdRatio = 0.40f;
 
         [Header("Queue & Stop Detection")]
-        [SerializeField] private float _frontSensorDistance = 0.85f;
+        [SerializeField] private float _frontSensorDistance = 1.0f;
+        [SerializeField] private float _safeStopDistance = 0.38f;
         [SerializeField] private TrafficRoute _assignedRoute;
 
         [Header("Visual References")]
@@ -63,6 +64,7 @@ namespace TrafficChaos.Gameplay
         private Coroutine _signalCoroutine;
 
         public VehicleType Type => _vehicleType;
+        public float MoveSpeed => _moveSpeed;
         public int ScoreValue => _scoreValue;
         public bool IsDisposed => _isDisposed;
         public bool IsWaitingAtStopOrQueue => _isStopped;
@@ -145,22 +147,37 @@ namespace TrafficChaos.Gameplay
                 return;
             }
 
-            if (ShouldStopForRedLight() || IsVehicleAhead())
+            if (ShouldStopForRedLight())
             {
                 _isStopped = true;
                 _rb.linearVelocity = Vector2.zero;
                 return;
             }
 
+            float targetSpeed = _moveSpeed;
+            if (TryGetVehicleAhead(out CarController aheadCar, out float aheadDistance))
+            {
+                // Berhenti rapat jika kendaraan depan berhenti atau jaraknya sudah terlalu dekat
+                if (aheadCar.IsWaitingAtStopOrQueue || aheadDistance <= _safeStopDistance)
+                {
+                    _isStopped = true;
+                    _rb.linearVelocity = Vector2.zero;
+                    return;
+                }
+
+                // Sesuaikan kecepatan (misal Motor di belakang Truk yang sedang berjalan) agar tidak menabrak
+                targetSpeed = Mathf.Min(_moveSpeed, aheadCar.MoveSpeed * 0.92f);
+            }
+
             _isStopped = false;
-            MoveAlongWaypoints();
+            MoveAlongWaypoints(targetSpeed);
         }
 
-        private void MoveAlongWaypoints()
+        private void MoveAlongWaypoints(float currentSpeed)
         {
             if (_waypoints == null || _currentWaypointIndex >= _waypoints.Count)
             {
-                _rb.linearVelocity = (Vector2)transform.right * _moveSpeed;
+                _rb.linearVelocity = (Vector2)transform.right * currentSpeed;
                 return;
             }
 
@@ -173,7 +190,7 @@ namespace TrafficChaos.Gameplay
                 _currentWaypointIndex++;
                 if (_currentWaypointIndex >= _waypoints.Count)
                 {
-                    _rb.linearVelocity = (Vector2)transform.right * _moveSpeed;
+                    _rb.linearVelocity = (Vector2)transform.right * currentSpeed;
                     return;
                 }
 
@@ -186,7 +203,7 @@ namespace TrafficChaos.Gameplay
             float smoothedAngle = Mathf.LerpAngle(_rb.rotation, targetAngle, _turnSpeed * Time.fixedDeltaTime);
 
             _rb.MoveRotation(smoothedAngle);
-            _rb.linearVelocity = moveDir * _moveSpeed;
+            _rb.linearVelocity = moveDir * currentSpeed;
         }
 
         private bool ShouldStopForRedLight()
@@ -194,30 +211,49 @@ namespace TrafficChaos.Gameplay
             return _activeStopZone != null && !_activeStopZone.IsGreen;
         }
 
-        private bool IsVehicleAhead()
+        private bool TryGetVehicleAhead(out CarController closestCar, out float closestDistance)
         {
-            // Ukur dari tepi moncong depan kendaraan agar panjang Truk vs Motor tetap aman
+            closestCar = null;
+            closestDistance = float.MaxValue;
+
             float halfLength = (_bodyCollider.size.x * Mathf.Abs(transform.localScale.x)) * 0.5f;
+            float bumperHalfWidth = (_bodyCollider.size.y * Mathf.Abs(transform.localScale.y)) * 0.35f;
+
             Vector2 forward = transform.right;
-            Vector2 sensorOrigin = _rb.position + forward * (halfLength + 0.05f);
+            Vector2 side = transform.up;
+            Vector2 centerOrigin = _rb.position + forward * (halfLength + 0.04f);
 
-            RaycastHit2D[] hits = Physics2D.RaycastAll(sensorOrigin, forward, _frontSensorDistance);
-            foreach (RaycastHit2D hit in hits)
+            // Tembakkan 3 ray paralel di bumper depan (tengah, kiri, kanan) agar kendaraan saat berbelok tetap terdeteksi
+            Vector2[] rayOrigins =
             {
-                if (hit.collider == null || hit.collider == _bodyCollider || hit.collider.isTrigger)
-                {
-                    continue;
-                }
+                centerOrigin,
+                centerOrigin + side * bumperHalfWidth,
+                centerOrigin - side * bumperHalfWidth
+            };
 
-                CarController otherCar = hit.collider.GetComponent<CarController>();
-                // Hanya antre di belakang kendaraan yang searah (hindari berhenti karena mobil berlawanan arah)
-                if (otherCar != null && Vector2.Dot(forward, otherCar.transform.right) > 0.35f)
+            for (int r = 0; r < rayOrigins.Length; r++)
+            {
+                RaycastHit2D[] hits = Physics2D.RaycastAll(rayOrigins[r], forward, _frontSensorDistance);
+                foreach (RaycastHit2D hit in hits)
                 {
-                    return true;
+                    if (hit.collider == null || hit.collider == _bodyCollider || hit.collider.isTrigger)
+                    {
+                        continue;
+                    }
+
+                    CarController otherCar = hit.collider.GetComponent<CarController>();
+                    if (otherCar != null && !otherCar.IsDisposed && Vector2.Dot(forward, otherCar.transform.right) > 0.35f)
+                    {
+                        if (hit.distance < closestDistance)
+                        {
+                            closestDistance = hit.distance;
+                            closestCar = otherCar;
+                        }
+                    }
                 }
             }
 
-            return false;
+            return closestCar != null;
         }
 
         private IEnumerator PatienceRoutine()
@@ -262,7 +298,6 @@ namespace TrafficChaos.Gameplay
             WaitForSeconds blinkDelay = new WaitForSeconds(0.35f);
             bool isOn = false;
 
-            // Matikan lampu sein setelah kendaraan menuju waypoint keluar terakhir
             while (!_isDisposed && _waypoints != null && _currentWaypointIndex < _waypoints.Count - 1)
             {
                 isOn = !isOn;
@@ -376,7 +411,6 @@ namespace TrafficChaos.Gameplay
 
             Debug.LogWarning($"[CarController] TABRAKAN! {name} menabrak {otherCar.name}!");
 
-            // Tandai kedua kendaraan crash lebih dulu agar OnCollisionEnter2D pasangan tidak memicu event kedua kali
             HandleCrash();
             otherCar.HandleCrash();
             OnAnyVehicleCrashed?.Invoke(this);
@@ -413,7 +447,7 @@ namespace TrafficChaos.Gameplay
             }
 
             float halfLength = (_bodyCollider.size.x * Mathf.Abs(transform.localScale.x)) * 0.5f;
-            Vector3 start = transform.position + transform.right * (halfLength + 0.05f);
+            Vector3 start = transform.position + transform.right * (halfLength + 0.04f);
             Vector3 end = start + transform.right * _frontSensorDistance;
 
             Gizmos.color = Color.yellow;
