@@ -49,7 +49,7 @@ namespace TrafficChaos.UI
 
             if (_scoreText != null)
             {
-                _scoreText.text = $"Skor Akhir: {result.Score} (Target: {result.TargetScore})";
+                _scoreText.text = $"Skor Akhir: {result.Score}";
             }
 
             if (_highScoreText != null)
