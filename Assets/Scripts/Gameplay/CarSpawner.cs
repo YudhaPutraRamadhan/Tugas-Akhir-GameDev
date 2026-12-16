@@ -16,7 +16,7 @@ namespace TrafficChaos.Gameplay
     }
 
     /// <summary>
-    /// Memunculkan variasi kendaraan (Motor, Mobil, Truk) secara berkala dari titik spawn menggunakan Coroutine.
+    /// Memunculkan variasi kendaraan (Motor, Mobil, Truk, serta Ambulans Prioritas) secara berkala menggunakan Coroutine.
     /// </summary>
     public class CarSpawner : MonoBehaviour
     {
@@ -26,6 +26,11 @@ namespace TrafficChaos.Gameplay
         [SerializeField] private float _startSpawnInterval = 2.0f;
         [SerializeField] private float _minSpawnInterval = 0.85f;
         [SerializeField] private float _intervalDecreasePerMinute = 0.6f;
+
+        [Header("Rush Hour & Priority Ambulance")]
+        [SerializeField] private float _rushHourIntervalMultiplier = 0.68f;
+        [SerializeField] private float _rushHourMinInterval = 0.55f;
+        [SerializeField] private float _ambulanceCooldownSeconds = 22f;
 
         [Header("Spawn Clearance")]
         [SerializeField] private Vector2 _spawnCheckSize = new Vector2(1.6f, 0.7f);
@@ -37,6 +42,8 @@ namespace TrafficChaos.Gameplay
         private Coroutine _spawnCoroutine;
         private GameManager _linkedGameManager;
         private float _elapsedPlayTime;
+        private float _ambulanceTimer;
+        private bool _isRushHour;
         private bool _isSpawningActive = true;
 
         private void Start()
@@ -44,11 +51,21 @@ namespace TrafficChaos.Gameplay
             if (_waitForGameManagerStart)
             {
                 _linkedGameManager = FindAnyObjectByType<GameManager>();
-                if (_linkedGameManager != null && !_linkedGameManager.HasStarted)
+                if (_linkedGameManager != null)
                 {
-                    _linkedGameManager.OnGameplayStarted += StartSpawning;
-                    Debug.Log($"[CarSpawner] {name} menunggu countdown selesai...");
-                    return;
+                    _linkedGameManager.OnRushHourStarted += HandleRushHourStarted;
+
+                    if (!_linkedGameManager.HasStarted)
+                    {
+                        _linkedGameManager.OnGameplayStarted += StartSpawning;
+                        Debug.Log($"[CarSpawner] {name} menunggu countdown selesai...");
+                        return;
+                    }
+
+                    if (_linkedGameManager.IsRushHour)
+                    {
+                        _isRushHour = true;
+                    }
                 }
             }
 
@@ -60,6 +77,7 @@ namespace TrafficChaos.Gameplay
             if (_linkedGameManager != null)
             {
                 _linkedGameManager.OnGameplayStarted -= StartSpawning;
+                _linkedGameManager.OnRushHourStarted -= HandleRushHourStarted;
                 _linkedGameManager = null;
             }
 
@@ -85,7 +103,7 @@ namespace TrafficChaos.Gameplay
                 return;
             }
 
-            Debug.Log($"[CarSpawner] Mulai spawn di {name} ({_vehiclePrefabs.Length} jenis kendaraan, {_spawnLanes.Count} jalur).");
+            Debug.Log($"[CarSpawner] Mulai spawn di {name} ({_vehiclePrefabs.Length} prefab dasar, {_spawnLanes.Count} jalur).");
             _isSpawningActive = true;
             _spawnCoroutine = StartCoroutine(SpawnLoopRoutine());
         }
@@ -100,31 +118,47 @@ namespace TrafficChaos.Gameplay
             }
         }
 
+        private void HandleRushHourStarted()
+        {
+            _isRushHour = true;
+            Debug.Log("[CarSpawner] Memasuki fase Jam Sibuk! Interval spawn dipercepat.");
+        }
+
         private IEnumerator SpawnLoopRoutine()
         {
             yield return new WaitForSeconds(_initialSpawnDelay);
 
             while (_isSpawningActive)
             {
-                SpawnRandomVehicle();
+                bool spawnAmbulance = _ambulanceTimer >= _ambulanceCooldownSeconds;
+                if (SpawnVehicle(spawnAmbulance) && spawnAmbulance)
+                {
+                    _ambulanceTimer = 0f;
+                }
 
                 float currentInterval = Mathf.Max(
                     _minSpawnInterval,
                     _startSpawnInterval - (_elapsedPlayTime / 60f) * _intervalDecreasePerMinute
                 );
 
+                if (_isRushHour)
+                {
+                    currentInterval = Mathf.Max(_rushHourMinInterval, currentInterval * _rushHourIntervalMultiplier);
+                }
+
                 yield return new WaitForSeconds(currentInterval);
                 _elapsedPlayTime += currentInterval;
+                _ambulanceTimer += currentInterval;
             }
         }
 
-        private void SpawnRandomVehicle()
+        private bool SpawnVehicle(bool asAmbulance)
         {
-            GameObject prefab = _vehiclePrefabs[Random.Range(0, _vehiclePrefabs.Length)];
+            GameObject prefab = asAmbulance ? PickAmbulanceBasePrefab() : _vehiclePrefabs[Random.Range(0, _vehiclePrefabs.Length)];
             if (prefab == null)
             {
                 Debug.LogWarning("[CarSpawner] Ada slot _vehiclePrefabs yang null!");
-                return;
+                return false;
             }
 
             // Acak urutan jalur agar saat satu jalur penuh, kendaraan bisa spawn di jalur lain
@@ -152,14 +186,37 @@ namespace TrafficChaos.Gameplay
                 CarController car = spawnedObj.GetComponent<CarController>();
                 if (car != null)
                 {
+                    if (asAmbulance)
+                    {
+                        car.ActivateAmbulanceMode();
+                        Debug.Log($"[CarSpawner] AMBULANS PRIORITAS muncul di jalur '{lane.laneName}' -> Rute '{chosenRoute.name}'!");
+                    }
+                    else
+                    {
+                        Debug.Log($"[CarSpawner] Spawn {prefab.name} di jalur '{lane.laneName}' -> Rute '{chosenRoute.name}'.");
+                    }
+
                     car.AssignRoute(chosenRoute);
                 }
 
-                Debug.Log($"[CarSpawner] Spawn {prefab.name} di jalur '{lane.laneName}' -> Rute '{chosenRoute.name}'.");
-                return;
+                return true;
             }
 
             Debug.Log("[CarSpawner] Semua titik spawn sedang padat, menunda spawn siklus ini.");
+            return false;
+        }
+
+        private GameObject PickAmbulanceBasePrefab()
+        {
+            for (int i = 0; i < _vehiclePrefabs.Length; i++)
+            {
+                if (_vehiclePrefabs[i] != null && _vehiclePrefabs[i].TryGetComponent<CarController>(out CarController car) && car.Type == VehicleType.Car)
+                {
+                    return _vehiclePrefabs[i];
+                }
+            }
+
+            return _vehiclePrefabs[0];
         }
 
         private bool IsSpawnPointClear(Transform spawnPoint)
