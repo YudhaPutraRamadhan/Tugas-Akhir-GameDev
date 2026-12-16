@@ -1651,13 +1651,13 @@ MonoBehaviour:
       m_Calls: []
   m_text: '1. Klik lampu lalu lintas atau tekan tombol 1 - 4 untuk mengubah Merah <-> Hijau.
 
-    2. Kendaraan punya 3 tipe: Motor (cepat), Mobil (normal), Truk (lambat).
+    2. Kendaraan punya 4 tipe: Motor (cepat), Mobil (normal), Truk (lambat), dan Ambulans Prioritas (sirine merah-biru: +3 Skor & +1 Nyawa).
 
     3. Perhatikan lampu sein berkedip kuning saat kendaraan akan berbelok!
 
-    4. Jangan biarkan kendaraan antre terlalu lama (bar kesabaran habis = -1 Nyawa).
+    4. Loloskan kendaraan beruntun tanpa tabrakan untuk menaikkan Combo (x2 / x3), dan waspadai Jam Sibuk di 30 detik terakhir!
 
-    5. Hindari tabrakan! Bertahan hingga waktu shift habis untuk MENANG dan cetak High Score.
+    5. Hindari tabrakan & antrean terlalu lama! Bertahan hingga waktu shift habis untuk MENANG dan cetak High Score.
 
     6. Tekan Esc kapan saja untuk Pause.'
   m_isRightToLeft: 0
@@ -2605,7 +2605,7 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_text: TRAFFIC CHAOS
+  m_text: WAYS
   m_isRightToLeft: 0
   m_fontAsset: {fileID: 11400000, guid: 8f586378b4e144a9851e7b34d9b748ee, type: 2}
   m_sharedMaterial: {fileID: 2180264, guid: 8f586378b4e144a9851e7b34d9b748ee, type: 2}
