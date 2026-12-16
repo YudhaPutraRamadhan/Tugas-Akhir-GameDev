@@ -44,7 +44,7 @@ Pemain harus mengatur pergantian lampu merah dan hijau di waktu yang tepat agar:
 | **d. Perpindahan & Perubahan Object** | Perpindahan kendaraan dengan `Transform` / gerak linear; perubahan warna sprite lampu (Merah/Hijau) dan indikator kesabaran kendaraan. |
 | **e. Physics** | Penggunaan `Rigidbody2D` dan `BoxCollider2D` untuk deteksi tabrakan/trigger (dan opsi pergerakan berbasis `linearVelocity`). |
 | **f. Audio** | BGM latar, SFX klik ganti lampu, SFX klakson saat macet, SFX skor bertambah, dan SFX tabrakan. |
-| **g. Coroutine** | Mengatur siklus spawn kendaraan (`WaitForSeconds`), penghitung waktu kesabaran/klakson, serta efek transisi/getar kamera saat tabrakan. |
+| **g. Coroutine** | Mengatur countdown awal permainan (`3, 2, 1, GO!`), siklus spawn kendaraan (`WaitForSeconds`), penghitung waktu kesabaran/klakson, serta efek getar kamera saat tabrakan. |
 | **h. User Interface (UI)** | Main Menu (Pilih Map `Three-ways` / `Four-ways`, High Score & status Cleared per map, Slider Volume, Panel Cara Main, Quit), Gameplay HUD (Total Skor, Timer Shift, Nyawa, Pause Panel), dan Result/Game Over Screen (Status Menang/Kalah, Skor Akhir, High Score, Retry, Main Menu). |
 | **i. Scene Flow** | `MainMenu` (pilih map `Three-ways` / `Four-ways`) → `Gameplay_ThreeWays` / `Gameplay_FourWays` → `GameOver`. |
 | **j. Data Persistence** | Auto-Save & Auto-Load **High Score per map**, **status Map Cleared**, dan **Volume Audio** menggunakan `PlayerPrefs` (atau JSON) agar tetap tersimpan saat aplikasi ditutup dan dibuka kembali. |
@@ -142,6 +142,7 @@ Pembuatan Scene, Prefab, dan susunan GameObject di Unity dapat dilakukan menggun
 
 ### Milestone 5 — Balancing, Verifikasi UCP 3 & Publish
 - [x] Balancing kecepatan spawn, kecepatan kendaraan + sensor 3-ray (`BUG-01`), geometri bundaran 2 lajur `FourWays` (`BUG-02`), dan total skor HUD (`BUG-03`).
+- [x] Menambahkan fitur **Start Countdown (`3, 2, 1, GO!`)** sebelum kendaraan di-spawn dan timer shift berjalan, serta membersihkan folder `Assets/Editor/`.
 - [ ] Verifikasi menyeluruh seluruh checklist kriteria UCP 3 (poin 6a–6j) melalui *full playthrough* di Unity.
 - [ ] *(Ditunda hingga fitur tambahan selesai)* Build & uji coba versi publish (`Windows Desktop (.exe)`).
 - [ ] Persiapan ringkasan kode untuk ujian Interview.
