@@ -90,8 +90,16 @@ namespace TrafficChaos.UI
 
         private void HandleVolumeChanged(float value)
         {
-            AudioListener.volume = value;
-            SaveManager.SetVolume(value);
+            if (AudioManager.Instance != null)
+            {
+                AudioManager.Instance.SetVolume(value);
+            }
+            else
+            {
+                AudioListener.volume = value;
+                SaveManager.SetVolume(value);
+            }
+
             UpdateVolumeText(value);
         }
 
