@@ -9,7 +9,8 @@ namespace TrafficChaos.Gameplay
     {
         Motorcycle,
         Car,
-        Truck
+        Truck,
+        Ambulance
     }
 
     /// <summary>
@@ -45,6 +46,7 @@ namespace TrafficChaos.Gameplay
         public static event Action<CarController> OnAnyVehicleCrashed;
         public static event Action<CarController> OnAnyVehicleHonked;
         public static event Action<CarController> OnAnyVehiclePatienceExpired;
+        public static event Action<CarController> OnAnyAmbulanceSpawned;
 
         private Rigidbody2D _rb;
         private BoxCollider2D _bodyCollider;
@@ -62,10 +64,14 @@ namespace TrafficChaos.Gameplay
 
         private Coroutine _patienceCoroutine;
         private Coroutine _signalCoroutine;
+        private Coroutine _sirenCoroutine;
+        private SpriteRenderer _leftSirenRenderer;
+        private SpriteRenderer _rightSirenRenderer;
 
         public VehicleType Type => _vehicleType;
         public float MoveSpeed => _moveSpeed;
         public int ScoreValue => _scoreValue;
+        public bool IsPriorityAmbulance { get; private set; }
         public bool IsDisposed => _isDisposed;
         public bool IsWaitingAtStopOrQueue => _isStopped;
 
@@ -99,6 +105,12 @@ namespace TrafficChaos.Gameplay
             {
                 _signalCoroutine = StartCoroutine(TurnSignalBlinkRoutine());
             }
+
+            if (IsPriorityAmbulance)
+            {
+                _sirenCoroutine = StartCoroutine(SirenBlinkRoutine());
+                OnAnyAmbulanceSpawned?.Invoke(this);
+            }
         }
 
         private void OnDisable()
@@ -106,6 +118,35 @@ namespace TrafficChaos.Gameplay
             StopAllCoroutines();
             _patienceCoroutine = null;
             _signalCoroutine = null;
+            _sirenCoroutine = null;
+        }
+
+        /// <summary>
+        /// Mengubah kendaraan hasil spawn menjadi Ambulans Prioritas (cepat, sirine merah-biru, skor tinggi).
+        /// </summary>
+        public void ActivateAmbulanceMode()
+        {
+            _vehicleType = VehicleType.Ambulance;
+            IsPriorityAmbulance = true;
+            gameObject.name = "Ambulans";
+
+            _moveSpeed = 4.35f;
+            _maxPatienceSeconds = 9.0f;
+            _remainingPatience = _maxPatienceSeconds;
+            _scoreValue = 3;
+
+            Transform outlineTransform = transform.Find("Outline");
+            if (outlineTransform != null && outlineTransform.TryGetComponent<SpriteRenderer>(out SpriteRenderer outlineSr))
+            {
+                outlineSr.color = new Color(0.95f, 0.14f, 0.14f, 1f);
+            }
+
+            if (_bodyRenderer != null)
+            {
+                _bodyRenderer.color = Color.white;
+                _defaultBodyColor = Color.white;
+                CreateSirenLights(_bodyRenderer.sprite);
+            }
         }
 
         public void AssignRoute(TrafficRoute route)
@@ -373,6 +414,50 @@ namespace TrafficChaos.Gameplay
             }
         }
 
+        private void CreateSirenLights(Sprite baseSprite)
+        {
+            if (baseSprite == null || _leftSirenRenderer != null)
+            {
+                return;
+            }
+
+            _leftSirenRenderer = CreateSirenDot("SirenRed", new Vector3(0.05f, 0.11f, 0f), new Color(1f, 0.12f, 0.12f, 1f), baseSprite);
+            _rightSirenRenderer = CreateSirenDot("SirenBlue", new Vector3(0.05f, -0.11f, 0f), new Color(0.12f, 0.55f, 1f, 1f), baseSprite);
+        }
+
+        private SpriteRenderer CreateSirenDot(string objName, Vector3 localPos, Color color, Sprite sprite)
+        {
+            GameObject dot = new GameObject(objName);
+            dot.transform.SetParent(transform, false);
+            dot.transform.localPosition = localPos;
+            dot.transform.localScale = new Vector3(0.16f, 0.16f, 1f);
+
+            SpriteRenderer sr = dot.AddComponent<SpriteRenderer>();
+            sr.sprite = sprite;
+            sr.color = color;
+            sr.sortingOrder = 15;
+            return sr;
+        }
+
+        private void SetSirenVisible(bool redOn, bool blueOn)
+        {
+            if (_leftSirenRenderer != null) _leftSirenRenderer.enabled = redOn;
+            if (_rightSirenRenderer != null) _rightSirenRenderer.enabled = blueOn;
+        }
+
+        private IEnumerator SirenBlinkRoutine()
+        {
+            WaitForSeconds sirenDelay = new WaitForSeconds(0.18f);
+            bool redPhase = true;
+            while (!_isDisposed)
+            {
+                SetSirenVisible(redPhase, !redPhase);
+                redPhase = !redPhase;
+                yield return sirenDelay;
+            }
+            SetSirenVisible(false, false);
+        }
+
         private void HandleCrash()
         {
             if (_isDisposed)
@@ -391,7 +476,9 @@ namespace TrafficChaos.Gameplay
 
             if (_patienceCoroutine != null) StopCoroutine(_patienceCoroutine);
             if (_signalCoroutine != null) StopCoroutine(_signalCoroutine);
+            if (_sirenCoroutine != null) StopCoroutine(_sirenCoroutine);
             SetSignalsVisible(false, false);
+            SetSirenVisible(false, false);
 
             StartCoroutine(FlashAndDestroyRoutine());
         }
