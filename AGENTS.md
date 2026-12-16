@@ -152,7 +152,7 @@ Gunakan format:
   - `chore(git): add Unity .gitignore and stop tracking cache`
   - `docs: add AGENTS.md with project rules and commit guide`
 - **Aturan Commit Lainnya:**
-  - 1 commit = 1 perubahan logis yang terfokus (hindari pesan generik seperti `"First Commit"`, `"update"`, atau `"fix bug"`).
+  - **Commit terpisah (granular):** Lakukan 1 commit per perubahan file script/prefab/scene atau per penambahan fitur kecil yang terfokus — **jangan** menggabungkan banyak file berbeda dari beberapa modul ke dalam 1 commit besar (hindari pesan generik seperti `"First Commit"`, `"update"`, atau `"fix bug"`).
   - Saat menambah, memindah, atau menghapus file di dalam `Assets/`, **selalu sertakan file `.meta` pasangannya** dalam commit yang sama.
   - Jika menggunakan branch terpisah untuk fitur besar, gunakan `feat/<nama-fitur>` atau `fix/<nama-bug>`, lalu merge ke `main` setelah bebas error di Unity.
 
