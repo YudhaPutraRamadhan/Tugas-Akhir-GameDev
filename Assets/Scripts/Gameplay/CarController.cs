@@ -67,10 +67,14 @@ namespace TrafficChaos.Gameplay
         private Coroutine _sirenCoroutine;
         private SpriteRenderer _leftSirenRenderer;
         private SpriteRenderer _rightSirenRenderer;
+        private Transform _visualPivot;
+        private float _overtakeVisualTimer;
+        private readonly HashSet<Collider2D> _ignoredOvertakeColliders = new HashSet<Collider2D>();
 
         public VehicleType Type => _vehicleType;
         public float MoveSpeed => _moveSpeed;
         public int ScoreValue => _scoreValue;
+        public Collider2D BodyCollider => _bodyCollider;
         public bool IsPriorityAmbulance { get; private set; }
         public bool IsDisposed => _isDisposed;
         public bool IsWaitingAtStopOrQueue => _isStopped;
@@ -122,7 +126,7 @@ namespace TrafficChaos.Gameplay
         }
 
         /// <summary>
-        /// Mengubah kendaraan hasil spawn menjadi Ambulans Prioritas (cepat, sirine merah-biru, skor tinggi).
+        /// Mengubah kendaraan hasil spawn menjadi Ambulans Prioritas (terobos lampu merah, salip kendaraan searah, sirine).
         /// </summary>
         public void ActivateAmbulanceMode()
         {
@@ -131,11 +135,14 @@ namespace TrafficChaos.Gameplay
             gameObject.name = "Ambulans";
 
             _moveSpeed = 4.35f;
+            _frontSensorDistance = 1.45f;
             _maxPatienceSeconds = 9.0f;
             _remainingPatience = _maxPatienceSeconds;
             _scoreValue = 3;
 
-            Transform outlineTransform = transform.Find("Outline");
+            EnsureVisualPivot();
+
+            Transform outlineTransform = _visualPivot != null ? _visualPivot.Find("Outline") : transform.Find("Outline");
             if (outlineTransform != null && outlineTransform.TryGetComponent<SpriteRenderer>(out SpriteRenderer outlineSr))
             {
                 outlineSr.color = new Color(0.95f, 0.14f, 0.14f, 1f);
@@ -198,16 +205,30 @@ namespace TrafficChaos.Gameplay
             float targetSpeed = _moveSpeed;
             if (TryGetVehicleAhead(out CarController aheadCar, out float aheadDistance))
             {
-                // Berhenti rapat jika kendaraan depan berhenti atau jaraknya sudah terlalu dekat
-                if (aheadCar.IsWaitingAtStopOrQueue || aheadDistance <= _safeStopDistance)
+                if (IsPriorityAmbulance)
                 {
-                    _isStopped = true;
-                    _rb.linearVelocity = Vector2.zero;
-                    return;
+                    // Ambulans menyalip kendaraan searah tanpa ikut antre
+                    IgnoreVehicleForOvertake(aheadCar.BodyCollider);
+                    _overtakeVisualTimer = 0.85f;
                 }
+                else
+                {
+                    // Berhenti rapat jika kendaraan depan berhenti atau jaraknya sudah terlalu dekat
+                    if (aheadCar.IsWaitingAtStopOrQueue || aheadDistance <= _safeStopDistance)
+                    {
+                        _isStopped = true;
+                        _rb.linearVelocity = Vector2.zero;
+                        return;
+                    }
 
-                // Sesuaikan kecepatan (misal Motor di belakang Truk yang sedang berjalan) agar tidak menabrak
-                targetSpeed = Mathf.Min(_moveSpeed, aheadCar.MoveSpeed * 0.92f);
+                    // Sesuaikan kecepatan (misal Motor di belakang Truk yang sedang berjalan) agar tidak menabrak
+                    targetSpeed = Mathf.Min(_moveSpeed, aheadCar.MoveSpeed * 0.92f);
+                }
+            }
+
+            if (IsPriorityAmbulance)
+            {
+                UpdateOvertakeVisualOffset();
             }
 
             _isStopped = false;
@@ -249,6 +270,11 @@ namespace TrafficChaos.Gameplay
 
         private bool ShouldStopForRedLight()
         {
+            if (IsPriorityAmbulance)
+            {
+                return false;
+            }
+
             return _activeStopZone != null && !_activeStopZone.IsGreen;
         }
 
@@ -283,8 +309,14 @@ namespace TrafficChaos.Gameplay
                     }
 
                     CarController otherCar = hit.collider.GetComponent<CarController>();
-                    if (otherCar != null && !otherCar.IsDisposed && Vector2.Dot(forward, otherCar.transform.right) > 0.35f)
+                    float minAlign = IsPriorityAmbulance ? 0.65f : 0.35f;
+                    if (otherCar != null && !otherCar.IsDisposed && Vector2.Dot(forward, otherCar.transform.right) > minAlign)
                     {
+                        if (IsPriorityAmbulance && _ignoredOvertakeColliders.Contains(hit.collider))
+                        {
+                            continue;
+                        }
+
                         if (hit.distance < closestDistance)
                         {
                             closestDistance = hit.distance;
@@ -421,14 +453,15 @@ namespace TrafficChaos.Gameplay
                 return;
             }
 
-            _leftSirenRenderer = CreateSirenDot("SirenRed", new Vector3(0.05f, 0.11f, 0f), new Color(1f, 0.12f, 0.12f, 1f), baseSprite);
-            _rightSirenRenderer = CreateSirenDot("SirenBlue", new Vector3(0.05f, -0.11f, 0f), new Color(0.12f, 0.55f, 1f, 1f), baseSprite);
+            Transform parent = _visualPivot != null ? _visualPivot : transform;
+            _leftSirenRenderer = CreateSirenDot("SirenRed", new Vector3(0.05f, 0.11f, 0f), new Color(1f, 0.12f, 0.12f, 1f), baseSprite, parent);
+            _rightSirenRenderer = CreateSirenDot("SirenBlue", new Vector3(0.05f, -0.11f, 0f), new Color(0.12f, 0.55f, 1f, 1f), baseSprite, parent);
         }
 
-        private SpriteRenderer CreateSirenDot(string objName, Vector3 localPos, Color color, Sprite sprite)
+        private SpriteRenderer CreateSirenDot(string objName, Vector3 localPos, Color color, Sprite sprite, Transform parent)
         {
             GameObject dot = new GameObject(objName);
-            dot.transform.SetParent(transform, false);
+            dot.transform.SetParent(parent, false);
             dot.transform.localPosition = localPos;
             dot.transform.localScale = new Vector3(0.16f, 0.16f, 1f);
 
@@ -437,6 +470,59 @@ namespace TrafficChaos.Gameplay
             sr.color = color;
             sr.sortingOrder = 15;
             return sr;
+        }
+
+        private void EnsureVisualPivot()
+        {
+            if (_visualPivot != null)
+            {
+                return;
+            }
+
+            GameObject pivotObj = new GameObject("VisualPivot");
+            pivotObj.transform.SetParent(transform, false);
+            pivotObj.transform.localPosition = Vector3.zero;
+            _visualPivot = pivotObj.transform;
+
+            for (int i = transform.childCount - 1; i >= 0; i--)
+            {
+                Transform child = transform.GetChild(i);
+                if (child != _visualPivot)
+                {
+                    child.SetParent(_visualPivot, true);
+                }
+            }
+        }
+
+        private void IgnoreVehicleForOvertake(Collider2D otherCollider)
+        {
+            if (otherCollider == null || _bodyCollider == null || _ignoredOvertakeColliders.Contains(otherCollider))
+            {
+                return;
+            }
+
+            Physics2D.IgnoreCollision(_bodyCollider, otherCollider, true);
+            _ignoredOvertakeColliders.Add(otherCollider);
+            Debug.Log($"[CarController] Ambulans menyalip {otherCollider.name}!");
+        }
+
+        private void UpdateOvertakeVisualOffset()
+        {
+            if (_visualPivot == null)
+            {
+                return;
+            }
+
+            float targetOffsetY = 0f;
+            if (_overtakeVisualTimer > 0f)
+            {
+                _overtakeVisualTimer -= Time.fixedDeltaTime;
+                targetOffsetY = -0.42f;
+            }
+
+            Vector3 localPos = _visualPivot.localPosition;
+            localPos.y = Mathf.MoveTowards(localPos.y, targetOffsetY, 3.2f * Time.fixedDeltaTime);
+            _visualPivot.localPosition = localPos;
         }
 
         private void SetSirenVisible(bool redOn, bool blueOn)
