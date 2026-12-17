@@ -53,6 +53,7 @@ MonoBehaviour:
   _bgmClip: {fileID: 8300000, guid: 5cd42e4d095cafb4baa785f15fab16ba, type: 3}
   _lightToggleClip: {fileID: 8300000, guid: d5e90735f1b816849bb240205c04a720, type: 3}
   _honkClip: {fileID: 8300000, guid: 242a7af52b2b4b343a43fab0f3a8e63f, type: 3}
+  _ambulanceSirenClip: {fileID: 8300000, guid: ab4b1d5fb3367504cb46dbd9e1a47144, type: 3}
   _scoreClip: {fileID: 8300000, guid: 8bc190e04adabea48859cd6909ba87f7, type: 3}
   _crashClip: {fileID: 8300000, guid: bb32a91a7d98e2b4792a5619ed027c15, type: 3}
 --- !u!1 &1773858489299037264
