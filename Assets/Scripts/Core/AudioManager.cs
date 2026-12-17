@@ -22,6 +22,7 @@ namespace TrafficChaos.Core
         [SerializeField] private AudioClip _bgmClip;
         [SerializeField] private AudioClip _lightToggleClip;
         [SerializeField] private AudioClip _honkClip;
+        [SerializeField] private AudioClip _ambulanceSirenClip;
         [SerializeField] private AudioClip _scoreClip;
         [SerializeField] private AudioClip _crashClip;
 
@@ -159,7 +160,15 @@ namespace TrafficChaos.Core
 
         private void HandleAmbulanceSpawned(CarController ambulance)
         {
-            PlaySfx(_honkClip);
+            if (_ambulanceSirenClip != null)
+            {
+                PlaySfx(_ambulanceSirenClip);
+                Debug.Log("[AudioManager] Memutar SFX sirine Ambulans pertama kali muncul.");
+            }
+            else
+            {
+                Debug.LogWarning("[AudioManager] _ambulanceSirenClip belum diisi di AudioManager.prefab!");
+            }
         }
     }
 }
