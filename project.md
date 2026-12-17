@@ -24,7 +24,7 @@ Pemain harus mengatur pergantian lampu merah dan hijau di waktu yang tepat agar:
    * **Motor:** Kecil dan cepat (lincah, cepat mendekati kendaraan di depannya).
    * **Mobil:** Ukuran dan kecepatan normal (standar lalu lintas).
    * **Truk:** Lebih besar dan lambat (membutuhkan waktu lebih lama untuk melintasi persimpangan/bundaran).
-   * **Ambulans Prioritas:** Muncul berkala dengan sirine merah-biru berkedip, cepat namun batas kesabaran singkat; meloloskannya memberi **+3 Skor dasar** dan memulihkan **+1 Nyawa** (jika berkurang).
+   * **Ambulans Prioritas:** Muncul berkala dengan sirine merah-biru berkedip dan SFX sirine saat masuk; dapat **menerobos lampu merah** serta **menyalip kendaraan searah** di depannya, dan meloloskannya memberi **+3 Skor dasar** serta memulihkan **+1 Nyawa** (jika berkurang).
 2. **Kontrol Lampu:** Pemain mengklik lampu lalu lintas (atau menekan tombol keyboard `1/2/3/4` atau `W/A/S/D`) untuk mengubah status lampu antara **Merah (Stop)** dan **Hijau (Jalan)**.
 3. **Antrean & Kesabaran:** Kendaraan yang berhenti di lampu merah akan mengantre rapi di belakang kendaraan depannya. Jika menunggu terlalu lama, indikator kesabaran habis → kendaraan membunyikan klakson dan mengurangi nyawa/kesempatan.
 4. **Skor, Kondisi Menang & Kalah (*Rush Hour Shift*):**
