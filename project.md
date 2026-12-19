@@ -144,6 +144,6 @@ Pembuatan Scene, Prefab, dan susunan GameObject di Unity dapat dilakukan menggun
 ### Milestone 5 — Balancing, Verifikasi UCP 3 & Publish
 - [x] Balancing kecepatan spawn, kecepatan kendaraan + sensor 3-ray (`BUG-01`), geometri bundaran 2 lajur `FourWays` (`BUG-02`), dan total skor HUD (`BUG-03`).
 - [x] Menambahkan fitur **Start Countdown (`3, 2, 1, GO!`)**, **Ambulans Prioritas** (sirine merah-biru + `+3 Skor` & `+1 Nyawa`), **Combo Multiplier (`x1–x3`)**, dan fase **Jam Sibuk (30 detik terakhir)**, serta rebranding ke **WAYS**.
-- [ ] Verifikasi menyeluruh seluruh checklist kriteria UCP 3 (poin 6a–6j) melalui *full playthrough* di Unity.
-- [ ] *(Ditunda hingga fitur tambahan selesai)* Build & uji coba versi publish (`Windows Desktop (.exe)`).
+- [x] Verifikasi menyeluruh seluruh checklist kriteria UCP 3 (poin 6a–6j) melalui *full playthrough* di Unity.
+- [x] Build versi publish (`Build/WAYS.exe` untuk Windows Desktop 64-bit — sukses via Unity CLI, siap uji coba langsung oleh developer).
 - [ ] Persiapan ringkasan kode untuk ujian Interview.
